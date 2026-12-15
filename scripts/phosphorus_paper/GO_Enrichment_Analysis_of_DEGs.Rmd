@@ -44,7 +44,9 @@ paths <- setup_project_paths("phosphorus_paper")
 ```{r libraries}
 library(dplyr)
 library(ggplot2)
-library(clusterProfiler)
+source(here::here("scripts/utils/paper_style_shims.R"))  # STYLE: axis numbers in black
+if (requireNamespace("clusterProfiler", quietly = TRUE)) library(clusterProfiler)
+source(here::here("scripts/utils/rerun_shims.R"))  # RERUN: stand-ins for packages that are not installed
 library(tidyr)
 library(forcats)
 library(eulerr)
@@ -173,12 +175,13 @@ label_map <- c(
 DEGs_renamed <- setNames(DEGs, label_map[names(DEGs)])
 
 # --- 2. Generate Euler diagram and convert to ggplot ---
+set.seed(1)  # RERUN: same diagram on every run
 fit <- euler(DEGs_renamed)
 
 v <- plot(
   fit,
-  quantities = list(cex = 2),
-  labels = list(font = 2, cex = 2),
+  quantities = list(cex = 1.39),  # STYLE: 6.5 pt in print
+  labels = list(font = 2, cex = 1.82),  # STYLE: 8.5 pt bold
   fills = list(
     fill = c("#4393C3", "#D6604D", "#92C5DE", "#F4A582", "#2166AC", "#B2182B"),
     alpha = 0.5
@@ -187,25 +190,11 @@ v <- plot(
   legend = FALSE
 )
 
-# Apply label repositioning logic
-diagram <- v$children[[1]]$children[[1]]
-tags <- diagram$children$tags$children
-e <- fit$ellipses
-center_h <- mean(e$h)
-center_k <- mean(e$k)
-scale_factor <- 0.92
-
-for (i in seq_along(e$h)) {
-  curr_x <- e$h[i]; curr_y <- e$k[i]
-  dx <- curr_x - center_h; dy <- curr_y - center_k
-  dist <- sqrt(dx^2 + dy^2); if (dist == 0) dist <- 1
-  new_x <- curr_x + (dx / dist) * e$a[i] * scale_factor
-  new_y <- curr_y + (dy / dist) * e$b[i] * scale_factor
-  tags[[i]]$children[[1]]$x <- unit(new_x, "native")
-  tags[[i]]$children[[1]]$y <- unit(new_y, "native")
-}
-diagram$children$tags$children <- tags
-v$children[[1]]$children[[1]] <- diagram
+# RERUN: the submitted label repositioning was tuned for the submitted set sizes (and the figure
+# was then finished by hand). Set labels are placed outside each circle by rule instead
+# (euler_labels_outside, scripts/utils/rerun_shims.R).
+v <- euler_labels_outside(v, fit, angles = c("Leaf Down" = 105))
+saveRDS(list(DEGs_renamed = DEGs_renamed), file.path(paths$intermediate, "euler_sets_rerun.rds"))
 
 # --- 3. Generate filtered UpSet plot (significant intersections only) ---
 N <- length(universe)
@@ -244,7 +233,7 @@ set_order <- c(
 p_upset <- ggplot(deg_membership, aes(x = categories)) +
   geom_bar(aes(fill = log2FE)) +
   geom_text(stat = "count", aes(label = after_stat(count)), 
-            vjust = -0.6, size = 8) +
+            vjust = -0.6, size = 5.9) +  # STYLE: 6.5 pt
   scale_x_upset(
     order_by = "freq",
     sets = set_order
@@ -255,19 +244,20 @@ p_upset <- ggplot(deg_membership, aes(x = categories)) +
   ) +
   scale_y_continuous(expand = expansion(mult = c(0, 0.2))) +
   labs(x = NULL, y = "Intersection Size") +
-  theme_classic(base_size = 25) +
+  theme_classic(base_size = 21.8) +  # STYLE: 8.5 pt
   theme(
     legend.position = c(0.75,0.8),
-    legend.text = element_text(size = 20),
-    legend.title = element_text(size = 20,hjust = 1),
-    axis.text.y = element_text(size = 25),
-    axis.title.y = element_text(size = 25),
-    plot.title = element_text(size = 28, face = "bold", hjust = 0.5)
+    legend.text = element_text(size = 17.9),
+    legend.title = element_text(size = 21.8,hjust = 1),
+    axis.ticks.length = unit(5.45, "pt"),  # STYLE: ggupset 0.3.0 needs a plain unit here under ggplot2 4.0 (same length as before)
+    axis.text.y = element_text(size = 17.9, colour = "black"),  # STYLE: 7 pt
+    axis.title.y = element_text(size = 21.8),
+    plot.title = element_text(size = 23.1, face = "bold", hjust = 0.5)
   ) +
   theme_combmatrix(
-    combmatrix.panel.point.size = 8,    
-    combmatrix.panel.line.size = 2,    
-    combmatrix.label.text = element_text(size = 25)
+    combmatrix.panel.point.size = 7,    
+    combmatrix.panel.line.size = 1.75,    
+    combmatrix.label.text = element_text(size = 17.9, colour = "black")
   )
 ```
 
@@ -377,16 +367,24 @@ cat("Colors assigned to sets (in order):\n")
 print(fill_colors_for_sets)
 
 # Fit and plot Euler diagram — ONLY pass fill for the input sets (not regions)
+set.seed(1)  # RERUN: same diagram on every run
 fit_annotated <- euler(annotated_DEGs_renamed)
 
 p_venn_annotated <- plot(
   fit_annotated,
-  quantities = list(cex = 2),
-  labels = list(font = 2, cex = 2),
+  quantities = list(cex = 1.39),  # STYLE: 6.5 pt in print
+  labels = list(font = 2, cex = 1.82),  # STYLE: 8.5 pt bold
   fills = list(fill = fill_colors_for_sets, alpha = 0.5),  # ← length = number of sets (e.g., 5)
   edges = list(col = "grey30", lwd = 1),
   legend = FALSE
 )
+
+p_venn_annotated <- euler_labels_outside(  # RERUN: same label rule
+  p_venn_annotated, fit_annotated,
+  angles = c("Negative Leaf × -P" = 105, "Positive Leaf × -P" = 75)
+)
+saveRDS(list(sets = annotated_DEGs_renamed, fills = fill_colors_for_sets),
+        file.path(paths$intermediate, "euler_annotated_sets_rerun.rds"))
 
 # ===================================================================================
 # >>> Coverage bar plot
@@ -457,24 +455,25 @@ p_coverage <- ggplot(coverage_plot_data, aes(x = Cluster_label, y = Count, fill 
       filter(Annotated > 0) %>%
       mutate(Cluster_label = factor(label_map_short[Cluster], levels = rev(set_order_short))),
     aes(x = Cluster_label, y = 10, label = Annotated),
-    inherit.aes = FALSE, color = "white", size = 7, fontface = "bold", hjust = 0
+    inherit.aes = FALSE, color = "white", size = 5.9, fontface = "bold", hjust = 0
   ) +
   geom_text(
     data = coverage_stats %>% 
       mutate(Cluster_label = factor(label_map_short[Cluster], levels = rev(set_order_short))),
     aes(x = Cluster_label, y = Original, label = Original),
-    inherit.aes = FALSE, color = "black", size = 7, fontface = "bold", hjust = -0.2
+    inherit.aes = FALSE, color = "black", size = 5.9, fontface = "bold", hjust = -0.2
   ) +
   scale_fill_identity() +
   coord_flip(clip = "off") +
-  scale_y_continuous(expand = expansion(mult = c(0.02, 0.15))) +
+  # RERUN: wider tick spacing and more room for the totals (the gene sets are larger than in the submitted run)
+  scale_y_continuous(breaks = scales::breaks_width(500), expand = expansion(mult = c(0.02, 0.22))) +
   labs(x = NULL, y = "Number of genes", title = "Strong DEGs\nin enriched GO BP terms") +
-  theme_classic(base_size = 25) +
+  theme_classic(base_size = 21.8) +  # STYLE: 8.5 pt
   theme(
-    plot.title = element_text(size = 28, face = "bold", hjust = 0.5),
-    axis.text.y = element_text(size = 25),
-    axis.text.x = element_text(size = 25),
-    axis.title.x = element_text(size = 25),
+    plot.title = element_text(size = 23.1, face = "bold", hjust = 0.5),
+    axis.text.y = element_text(size = 17.9, colour = "black"),  # STYLE: 7 pt
+    axis.text.x = element_text(size = 17.9, colour = "black"),
+    axis.title.x = element_text(size = 21.8),
     plot.margin = margin(t = 40, r = 5, b = 5, l = 5, unit = "pt")
   )
 
@@ -482,20 +481,20 @@ p_coverage <- ggplot(coverage_plot_data, aes(x = Cluster_label, y = Count, fill 
 # >>> Final plot assembly
 # ===================================================================================
 
-p_venn_annotated_gg <- as.ggplot(p_venn_annotated) +
+p_venn_annotated_gg <- as.ggplot(p_venn_annotated, scale = 0.88) +  # RERUN: room for outside labels
   labs(title = sprintf("Strong DEGs\nin enriched GO BP terms", 
                        total_annotated, total_original, coverage_overall)) +
   theme(
-    plot.title = element_text(size = 28, face = "bold", hjust = 0.5),
+    plot.title = element_text(size = 23.1, face = "bold", hjust = 0.5),
     plot.margin = margin(t = 40, r = 5, b = 5, l = 5, unit = "pt")
   )
 
-p_venn_gg <- as.ggplot(v) +
+p_venn_gg <- as.ggplot(v, scale = 0.88) +  # RERUN: room for outside labels
   labs(title = "Strong DEGs") +
-  theme(plot.title = element_text(size = 28, face = "bold", hjust = 0.5))
+  theme(plot.title = element_text(size = 23.1, face = "bold", hjust = 0.5))
 
-combined_top <- plot_grid(p_venn_gg, p_upset, ncol = 2, rel_widths = c(1.5, 1), labels = c("A", "B"), label_size = 35)
-combined_bottom <- plot_grid(p_coverage, p_venn_annotated_gg, ncol = 2, rel_widths = c(1, 1.5), labels = c("C", "D"), label_size = 35)
+combined_top <- plot_grid(p_venn_gg, p_upset, ncol = 2, rel_widths = c(1.5, 1), labels = c("A", "B"), label_size = 30.8)
+combined_bottom <- plot_grid(p_coverage, p_venn_annotated_gg, ncol = 2, rel_widths = c(1, 1.5), labels = c("C", "D"), label_size = 30.8)
 final_combined <- plot_grid(combined_top, combined_bottom, ncol = 1, rel_heights = c(1, 1))
 
 print(final_combined)
@@ -509,6 +508,9 @@ ggsave(
   width = 14,
   height = 16
 )
+# RERUN: PNG twin drawn by R, for viewing and for the composite figures
+ggsave(file.path(paths$figures, "FigS_DEG_analysis.png"), plot = final_combined,
+       width = 14, height = 16, units = "in", dpi = 300, bg = "white")
 ```
 
 
@@ -550,7 +552,7 @@ cat("GO terms with annotated genes:", length(with_known_gene), "\n")
 # Select top 6 terms by p-value per cluster
 sorted_by_p <- slim_comp@compareClusterResult %>%
   filter(ID %in% with_known_gene) %>%
-  mutate(neglogP = -log10(p.adjust)) %>%
+  mutate(neglogP = -log10(qvalue)) %>%  # RERUN: q value; p.adjust is the unadjusted p here (pAdjustMethod = "none")
   mutate(Cluster = factor(Cluster, levels = cluster_order)) %>%
   droplevels() %>%
   group_by(Cluster) %>%
@@ -568,7 +570,7 @@ to_plot <- slim_comp@compareClusterResult %>%
   filter(ID %in% with_known_gene) %>%
   mutate(Cluster = factor(Cluster, levels = cluster_order)) %>%
   filter(Description %in% top_terms) %>%
-  mutate(neglogP = -log10(p.adjust)) %>%
+  mutate(neglogP = -log10(qvalue)) %>%  # RERUN: colour shows the q value (was the unadjusted p under an FDR label)
   group_by(Cluster) %>%
   arrange(Cluster, p.adjust) %>%
   mutate(Description = factor(Description, levels = top_terms)) %>%
@@ -634,7 +636,7 @@ annotation_plot <- to_plot %>%
   scale_fill_continuous(
     low = "dodgerblue",
     high = "tomato",
-    name = "-log10(FDR)",
+    name = "-log10(q)",  # RERUN: was "-log10(FDR)" over unadjusted p values
     guide = guide_colorbar()
   ) +
   scale_y_discrete(limits = rev(levels(to_plot$Description))) +
@@ -650,17 +652,18 @@ annotation_plot <- to_plot %>%
     hjust = 0,
     vjust = 0.5,
     fontface = "italic",
-    size = 7,
+    size = 5.9,  # STYLE: 6.5 pt in print
     mapping = aes(x = Cluster, y = Description, label = locus_label),
     inherit.aes = FALSE
   ) +
   scale_size(range = c(2, 8)) +
   ylab(NULL) +
   xlab(NULL) +
-  DOSE::theme_dose(font.size = 20) +
+  theme_dose(font.size = 18.1) +  # STYLE: 7 pt in print
   theme(
-    plot.title = element_text( size = 25),
-    axis.text.x = element_text(hjust = 0.5, size =20, face = "bold")
+    plot.title = element_text(size = 23.3, face = "bold", hjust = 0.5),  # STYLE: 9 pt bold
+    axis.text.x = element_text(hjust = 0.5, size = 18.1),
+    legend.title = element_text(size = 20), legend.text = element_text(size = 18.1)  # STYLE: were 4.3 and 3.4 pt
   )
 
 print(annotation_plot)
