@@ -56,12 +56,14 @@ activity.
 ```{r libraries}
 library(dplyr)
 library(ggplot2)
+source(here::here("scripts/utils/paper_style_shims.R"))  # STYLE: axis numbers in black
 library(ggpubr)
 library(tidyr)
 library(stringr)
-library(clusterProfiler)
+if (requireNamespace("clusterProfiler", quietly = TRUE)) library(clusterProfiler)
+source(here::here("scripts/utils/rerun_shims.R"))  # RERUN: stand-ins for packages that are not installed
 library(ggtext)
-library(ggfx)
+if (requireNamespace("ggfx", quietly = TRUE)) library(ggfx)
 library(ggrepel)
 ```
 
@@ -79,9 +81,21 @@ effects_df <- effects_df %>%
   mutate(locus_label = coalesce(locus_label_curated, locus_label)) %>%
   select(-locus_label_curated)
 
+# RERUN: normalized expression of the reanalysis model (42 libraries), as written by the model
+# notebook. Sample names are rebuilt as <treatment>_<tube>_L<leaf stage><side>, so that the leaf
+# stage parsed from the name is the leaf_tissue value used in the model.
 normalized_expression <- readRDS(
-  file.path(paths$data, "normalized_expression_logCPM.rds")
+  file.path(paths$intermediate, "normalized_expression_logCPM_leaf_trt.rds")
 )
+voom_targets <- readRDS(
+  file.path(paths$intermediate, "normalized_expression_voom_object_leaf_trt.rds")
+)$targets[colnames(normalized_expression), ]
+stopifnot(all(voom_targets$Treatment %in% c("+P", "-P")), !anyNA(voom_targets$leaf_tissue))
+colnames(normalized_expression) <- sprintf(
+  "%s_%s_L%d%s", voom_targets$Treatment, voom_targets$top_tag,
+  as.integer(voom_targets$leaf_tissue), voom_targets$side
+)
+stopifnot(!anyDuplicated(colnames(normalized_expression)))
 
 universe <- effects_df %>%
   filter(predictor == "Leaf") %>%
@@ -712,7 +726,9 @@ corncyc <- read.table(
 pathway_ids <- list(
   chlorophyll = c("CHLOROPHYLL-SYN", "PWY-5068","PWY-5188"),
   carotenoid = "CAROTENOID-PWY",
-  anthocyanin = "PWY-5125",
+  # RERUN: PWY-5125 (anthocyanin biosynthesis) is absent from the CornCyc release in hand
+  # (corncyc_pathways.20261021); the two closest pathways of that release stand in for it.
+  anthocyanin = if ("PWY-5125" %in% corncyc$Pathway.id) "PWY-5125" else c("PWY-641", "PWY1F-823"),
   flavonoids = "PWY1F-FLAVSYN"
 )
 
@@ -960,7 +976,7 @@ p_normalized <- ggplot(
     y = "Normalized Expression Index",
     color = NULL
   ) +
-  ggpubr::theme_classic2(base_size = base_size) +
+  theme_classic2(base_size = base_size) +
   theme(
     legend.position = c(0.7, 0.9),
     legend.text = element_text(size = 20),
@@ -1054,7 +1070,7 @@ p_spaghetti <- xp_photosynthesis %>%
   ) +
   coord_cartesian(ylim = c(-1, 1)) +
   scale_y_continuous(position = "right") +
-  ggpubr::theme_classic2(base_size = base_size) +
+  theme_classic2(base_size = base_size) +
   theme(plot.margin = margin(5.5, 7, up, 5.5, "pt"))
 
 print(p_spaghetti)
@@ -1209,7 +1225,7 @@ p_markers <- ggplot(
   scale_color_manual(
     values = c("Photosynthesis" = "darkgreen", "Senescence" = "orange")
   ) +
-  scale_x_continuous(expand = expansion(add = c(1.5, 0.2)), breaks = 1:4) +
+  scale_x_continuous(expand = expansion(add = c(2.0, 0.2)), breaks = 1:4) +  # STYLE: room for the larger gene names
   facet_wrap(
     ~ facet_label,
     nrow = 2,
@@ -1629,6 +1645,38 @@ lm(data=chloro_xpindex,
   summary()
 ```
 
+## RERUN check: index models with plant as a random effect
+```{r rerun_index_mixed_models}
+# RERUN: the libraries of one plant are not independent, so the leaf x P terms of the four index
+# models are also estimated with plant as a random effect (nlme). The figure is not changed.
+plant_of <- setNames(as.character(voom_targets$row), colnames(normalized_expression))
+idx <- xpindex_norm %>%
+  select(sample, leaf_stage, treatment, photosynthesis, senescence) %>%
+  left_join(
+    chloro_xpindex_norm %>% select(sample, chlorophyll_synthesis, chlorophyll_degradation),
+    by = "sample"
+  ) %>%
+  mutate(plant = plant_of[sample])
+stopifnot(!anyNA(idx$plant), nrow(idx) == ncol(normalized_expression))
+index_mixed <- lapply(
+  c("chlorophyll_synthesis", "chlorophyll_degradation", "photosynthesis", "senescence"),
+  function(v) {
+    f <- as.formula(paste(v, "~ leaf_stage * treatment"))
+    m_lm <- lm(f, data = idx)
+    m_lme <- nlme::lme(f, random = ~ 1 | plant, data = idx, method = "REML")
+    tt <- summary(m_lme)$tTable
+    data.frame(
+      index = v, term = rownames(tt)[-1], estimate = tt[-1, "Value"], se = tt[-1, "Std.Error"],
+      df = tt[-1, "DF"], p_mixed = tt[-1, "p-value"], p_lm = coef(summary(m_lm))[-1, 4],
+      plant_sd = as.numeric(nlme::VarCorr(m_lme)[1, "StdDev"]),
+      resid_sd = as.numeric(nlme::VarCorr(m_lme)[2, "StdDev"]), row.names = NULL
+    )
+  }
+) %>% bind_rows()
+print(index_mixed, digits = 3)
+write.csv(index_mixed, file.path(paths$intermediate, "index_models_plant_random_rerun.csv"), row.names = FALSE)
+```
+
 ## Summarize for plotting 
 ```{r, summarize_indices_xp}
 
@@ -1734,7 +1782,7 @@ p_normalized <- ggplot(
     y = "Normalized Expression",
     color = NULL
   ) +
-  ggpubr::theme_classic2(base_size = base_size) +
+  theme_classic2(base_size = base_size) +
   theme(
     legend.position = c(0.7, 0.9),
     legend.text = element_text(size = 25),
@@ -1858,6 +1906,7 @@ p_chloro_treatment <- summary_by_treatment %>%
   )+
   theme_classic(base_size = base_size) +
   theme(
+    axis.text = element_text(size = 28.8), axis.title.y = element_text(size = 35),  # STYLE: 7 and 8.5 pt in print
     legend.title = element_blank(),
     legend.position = c(0.1, 1),
     legend.justification = c(0, 1),
@@ -1868,12 +1917,14 @@ p_chloro_treatment <- summary_by_treatment %>%
     legend.box = "horizontal",
     legend.box.just = "bottom",
     legend.margin = margin(0, 0, 0, 0),
-    legend.spacing.x = unit(1, "lines"),
-    legend.key.spacing.x = unit(2, "lines"),
+    # RERUN: older ggplot2 also puts this gap inside each legend, which pushed "+P" off the panel
+    legend.spacing.x = unit(if (packageVersion("ggplot2") >= "3.5.0") 1 else 0.2, "lines"),
     legend.key.size = unit(2, "lines"),  
-    legend.key = element_rect(fill = "transparent"),
+    legend.key = element_rect(fill = "transparent", colour = NA),  # RERUN: no key border (older ggplot2 draws one)
     legend.background = element_rect(fill = "transparent")
-  )
+  ) +
+  # RERUN: legend.key.spacing.x exists from ggplot2 3.5.0 on
+  (if (packageVersion("ggplot2") >= "3.5.0") theme(legend.key.spacing.x = unit(2, "lines")) else theme())
 
  p_chloro <- ggpubr::ggarrange(p_chloro_pooled,
                               p_chloro_treatment,
@@ -1945,6 +1996,7 @@ p_photo_sene <- xpindex_summary %>%
   )+
   theme_classic(base_size = base_size) +
   theme(
+    axis.text.x = element_text(size = 28.8),  # STYLE: 7 pt in print
    legend.title = element_blank(),
     legend.position = c(0, 1),
     legend.justification = c(0, 1),
@@ -1958,7 +2010,7 @@ p_photo_sene <- xpindex_summary %>%
       # legend.spacing.y = unit(0, "lines"),
       # legend.key.spacing.y = unit(0, "lines"),
     legend.key.size = unit(2, "lines"),  
-    legend.key = element_rect(fill = "transparent"),
+    legend.key = element_rect(fill = "transparent", colour = NA),  # RERUN: no key border (older ggplot2 draws one)
       legend.background = element_rect(fill = "transparent"),
     axis.title.y = element_blank(),
     axis.text.y = element_blank(),
@@ -1974,7 +2026,7 @@ p_combined_by_treatment <- ggpubr::ggarrange(
  nrow=1,
  widths= c(1.4,1)) %>%
     annotate_figure(
-    bottom = text_grob("Leaf", size = base_size, 
+    bottom = text_grob("Leaf", size = 35,  # STYLE: 8.5 pt in print
                        vjust = -0.25,
                        hjust = 0)
   )
@@ -2019,8 +2071,8 @@ make_p_label <- function(p_val) {
 # 2. Annotation data frames (one call each)
 # ------------------------------------------------------------
 annotation_left <- data.frame(
-  x = rep(2.5, 4),
-  y = c(0.65, 0.6, 0.2, 0.15),
+  x = rep(2.05, 4),  # STYLE: larger text starts further left and stands clear of the lines
+  y = c(0.765, 0.70, 0.085, 0.02),
   label = c(
     paste0("italic(r) == ", format_2sig(synth_cor$estimate)),
     make_p_label(synth_cor$p.value),
@@ -2031,8 +2083,8 @@ annotation_left <- data.frame(
 )
 
 annotation_right <- data.frame(
-  x = rep(2.5, 4),
-  y = c(0.70, 0.65, 0.2, 0.15),
+  x = rep(2.05, 4),  # STYLE
+  y = c(0.795, 0.73, 0.085, 0.02),
   label = c(
     paste0("italic(r) == ", format_2sig(photo_cor$estimate)),
     make_p_label(photo_cor$p.value),
@@ -2051,7 +2103,7 @@ common_y_scale <- scale_y_continuous(
   expand = expansion(add = c(0, 0.2))
 )
 
-size <- 6
+size <- 5.9  # STYLE: 5 pt in print (the rerun had 4.5, 3.8 pt in print); positions moved above
 
 # ------------------------------------------------------------
 # 4. Left panel: Chlorophyll
@@ -2086,7 +2138,7 @@ p_chloro_pooled_legend <- summary_pooled %>%
       margin = margin(l = unit(2, "lines"))
     ),
     legend.title = element_blank(),
-    legend.key = element_rect(fill = "transparent"),
+    legend.key = element_rect(fill = "transparent", colour = NA),  # RERUN: no key border (older ggplot2 draws one)
     legend.background = element_rect(fill = "transparent")
   )
 
@@ -2114,7 +2166,7 @@ p_normalized_legend <- ggplot(xpindex_summary_pooled,
     inherit.aes = FALSE
   ) +
   labs(x = "Leaf", y = "Normalized Expression") +
-  ggpubr::theme_classic2(base_size = base_size) +
+  theme_classic2(base_size = base_size) +
   theme(
     legend.position = c(0, 1),
     legend.justification = c(0, 1),
@@ -2123,7 +2175,7 @@ p_normalized_legend <- ggplot(xpindex_summary_pooled,
       margin = margin(l = unit(2, "lines"))
     ),
     legend.title = element_blank(),
-    legend.key = element_rect(fill = "transparent"),
+    legend.key = element_rect(fill = "transparent", colour = NA),  # RERUN: no key border (older ggplot2 draws one)
     legend.background = element_rect(fill = "transparent"),
     axis.title.y = element_blank(),
     axis.text.y = element_blank(),
@@ -2270,12 +2322,12 @@ p_markers <- ggplot(
     nudge_x = -0.25,
     hjust = 1,
     fontface = "bold.italic",
-    size = 5
+    size = 5.9  # STYLE: 5 pt in print (was 4.2)
   ) +
   scale_color_manual(
     values = c("Photosynthesis" = "darkgreen", "Senescence" = "orange")
   ) +
-  scale_x_continuous(expand = expansion(add = c(1.5, 0.2)), breaks = 1:4) +
+  scale_x_continuous(expand = expansion(add = c(2.0, 0.2)), breaks = 1:4) +  # STYLE: room for the larger gene names
   facet_wrap(
     ~ facet_label,
     nrow = 2,
@@ -2290,7 +2342,8 @@ p_markers <- ggplot(
   theme(
     strip.background = element_blank(),
     # (3) Use plain element_text with black color
-    strip.text = element_text(size = 16, hjust = 0, face = "bold", color = "black"),
+    strip.text = element_text(size = 19.6, hjust = 0, face = "bold", color = "black"),  # STYLE: 5.8 pt in print (was 4.7)
+    strip.clip = "off",
     plot.margin = margin(-50, 80, 5.5, 5.5, "pt"),
     axis.title.y = element_text(margin = margin(r = -10)),
     panel.spacing.x = unit(0, "cm"),
@@ -2320,6 +2373,9 @@ ggsave(
   height = 15,
   dpi = 150
 )
+# RERUN: PNG twin drawn by R, for viewing and for the composite figures
+ggsave(file.path(paths$figures, "left_panel2.png"), plot = left_panel,
+       width = 9, height = 15, units = "in", dpi = 300, bg = "white")
 
 print(left_panel)
 ```

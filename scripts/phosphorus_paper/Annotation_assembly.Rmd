@@ -76,9 +76,10 @@ combined_fig_v1 <- ggpubr::ggarrange(
   kegg_panel,
   lion_panel,
   ncol = 1,
+  heights = c(1.12, 1, 1),  # RERUN: 18 GO rows against 16 KEGG rows
   # widths = c(2, 1),
   labels = c("A", "B","C"),
-  font.label =list(size=35)
+  font.label =list(size=31)  # STYLE: 12 pt in print
 )
 
 print(combined_fig_v1)
@@ -95,6 +96,9 @@ ggsave(
   height = 16,
   units = "in"
 )
+# RERUN: PNG twin drawn by R, for viewing and for the composite figures
+ggsave(file.path(paths$figures, "combined_enrichment_figure.png"), plot = combined_fig_v1,
+       width = 16, height = 16, units = "in", dpi = 300, bg = "white")
 
 
 cat("Exported combined figure in multiple formats\n")

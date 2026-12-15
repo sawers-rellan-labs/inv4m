@@ -648,7 +648,7 @@ plot_mineral_content <- function(mineral_name, base_size = 18) {
     geom_quasirandom(size = 1) %>%
     with_shadow(colour = "black", x_offset = 0, y_offset = 0, sigma = 1) +
     stat_pvalue_manual(ttest_subset, label = "p.adj.signif",
-                       size = 8, bracket.size = 1, hide.ns = TRUE) +
+                       size = 6.2, bracket.size = 1, hide.ns = TRUE) +
     scale_color_manual(values = pal) +
     scale_y_continuous(expand = expansion(mult = c(0.05, 0.25))) +
     ggh4x::facet_nested(~ pool + Genotype, scales = "free_y") +
@@ -656,9 +656,10 @@ plot_mineral_content <- function(mineral_name, base_size = 18) {
     theme_classic(base_size = base_size) +
     theme(
       legend.position = "none",
-      axis.text.x = element_text(color = "black", face = "bold", size = rel(1.0)),
-      axis.title.y = element_text(face = "bold", size = rel(0.9)),
-      plot.title = element_text(face = "bold", size = rel(1.55), hjust = 0.5),
+      axis.text.x = element_text(color = "black", size = rel(1.0)),  # STYLE: plain, 7 pt in print
+      axis.text.y = element_text(color = "black"),
+      axis.title.y = element_text(color = "black", size = rel(0.97)),  # STYLE: plain, 8.5 pt in print
+      plot.title = element_text(face = "bold", size = rel(1.15), hjust = 0.5),  # STYLE: 10 pt in print
       strip.text = element_markdown(face = "bold", size = rel(0.9)),
       strip.background = element_blank(),
       panel.spacing = unit(0.1, "lines"),
@@ -686,20 +687,21 @@ plot_mineral_conc <- function(mineral_name, log_scale = FALSE, base_size = 18) {
         breaks = c(5, 10, 25, 50, 100, 200, 400, 800, 1600, 3200, 6400),
         expand = expansion(mult = c(0.05, 0.15))) +
       stat_pvalue_manual(ttest_log, label = "p.adj.signif",
-                         size = 8, bracket.size = 1, hide.ns = TRUE)
+                         size = 6.2, bracket.size = 1, hide.ns = TRUE)
   } else {
     p <- p + scale_y_continuous(expand = expansion(mult = c(0.05, 0.15))) +
       stat_pvalue_manual(ttest_subset, label = "p.adj.signif",
-                         size = 8, bracket.size = 1, hide.ns = TRUE)
+                         size = 6.2, bracket.size = 1, hide.ns = TRUE)
   }
 
   p + ggh4x::facet_nested(~ pool + Genotype, scales = "free_y") +
     theme_classic(base_size = base_size) +
     theme(
       legend.position = "none",
-      axis.text.x = element_text(color = "black", face = "bold", size = rel(1.0)),
-      axis.title.y = element_text(face = "bold", size = rel(0.9)),
-      plot.title = element_text(face = "bold", size = rel(1.55), hjust = 0.5),
+      axis.text.x = element_text(color = "black", size = rel(1.0)),  # STYLE: plain, 7 pt in print
+      axis.text.y = element_text(color = "black"),
+      axis.title.y = element_text(color = "black", size = rel(0.97)),  # STYLE: plain, 8.5 pt in print
+      plot.title = element_text(face = "bold", size = rel(1.15), hjust = 0.5),  # STYLE: 10 pt in print
       strip.text = element_markdown(face = "bold", size = rel(0.9)),
       strip.background = element_blank(),
       panel.spacing = unit(0.1, "lines"),
@@ -717,7 +719,7 @@ plot_mineral_ratio <- function(mineral_name, base_size = 18) {
     geom_quasirandom(size = 1) %>%
     with_shadow(colour = "black", x_offset = 0, y_offset = 0, sigma = 1) +
     stat_pvalue_manual(ttest_subset, label = "p.adj.signif",
-                       size = 8, bracket.size = 1, hide.ns = TRUE) +
+                       size = 6.2, bracket.size = 1, hide.ns = TRUE) +
     scale_color_manual(values = pal) +
     scale_y_continuous(expand = expansion(mult = c(0.05, 0.15))) +
     facet_wrap(~ Genotype, nrow = 1) +
@@ -725,9 +727,10 @@ plot_mineral_ratio <- function(mineral_name, base_size = 18) {
     theme_classic(base_size = base_size) +
     theme(
       legend.position = "none",
-      axis.text.x = element_text(color = "black", face = "bold", size = rel(1.0)),
-      axis.title.y = element_text(face = "bold", size = rel(0.9)),
-      plot.title = element_text(face = "bold", size = rel(1.55), hjust = 0.5),
+      axis.text.x = element_text(color = "black", size = rel(1.0)),  # STYLE: plain, 7 pt in print
+      axis.text.y = element_text(color = "black"),
+      axis.title.y = element_text(color = "black", size = rel(0.97)),  # STYLE: plain, 8.5 pt in print
+      plot.title = element_text(face = "bold", size = rel(1.15), hjust = 0.5),  # STYLE: 10 pt in print
       strip.text = element_markdown(face = "bold", size = rel(0.9)),
       strip.background = element_blank(),
       panel.spacing = unit(0.1, "lines")
@@ -749,16 +752,17 @@ plot_mineral_HI_marginal <- function(mineral_name, base_size = 18) {
     theme_classic(base_size = base_size) +
     theme(
       legend.position = "none",
-      axis.text.x = element_text(color = "black", face = "bold", size = rel(1.0)),
-      axis.title.y = element_text(face = "bold", size = rel(0.9)),
-      plot.title = element_text(face = "bold", size = rel(1.55), hjust = 0.5),
+      axis.text.x = element_text(color = "black", size = rel(1.0)),  # STYLE: plain, 7 pt in print
+      axis.text.y = element_text(color = "black"),
+      axis.title.y = element_text(color = "black", size = rel(0.97)),  # STYLE: plain, 8.5 pt in print
+      plot.title = element_text(face = "bold", size = rel(1.15), hjust = 0.5),  # STYLE: 10 pt in print
       strip.text = element_markdown(face = "bold", size = rel(0.9)),
       strip.background = element_blank()
     )
 
   if (nrow(ttest_subset) > 0) {
     p <- p + stat_pvalue_manual(ttest_subset, label = "p.adj.signif",
-                                size = 8, bracket.size = 1, hide.ns = TRUE)
+                                size = 6.2, bracket.size = 1, hide.ns = TRUE)
   }
   p
 }
@@ -779,16 +783,17 @@ plot_mineral_HI <- function(mineral_name, base_size = 18) {
     theme_classic(base_size = base_size) +
     theme(
       legend.position = "none",
-      axis.text.x = element_text(color = "black", face = "bold", size = rel(1.0)),
-      axis.title.y = element_text(face = "bold", size = rel(0.9)),
-      plot.title = element_text(face = "bold", size = rel(1.55), hjust = 0.5),
+      axis.text.x = element_text(color = "black", size = rel(1.0)),  # STYLE: plain, 7 pt in print
+      axis.text.y = element_text(color = "black"),
+      axis.title.y = element_text(color = "black", size = rel(0.97)),  # STYLE: plain, 8.5 pt in print
+      plot.title = element_text(face = "bold", size = rel(1.15), hjust = 0.5),  # STYLE: 10 pt in print
       strip.text = element_markdown(face = "bold", size = rel(0.9)),
       strip.background = element_blank()
     )
 
   if (nrow(ttest_subset) > 0) {
     p <- p + stat_pvalue_manual(ttest_subset, label = "p.adj.signif",
-                                size = 8, bracket.size = 1, hide.ns = TRUE)
+                                size = 6.2, bracket.size = 1, hide.ns = TRUE)
   }
   p
 }
@@ -836,7 +841,7 @@ p_main_4panel <- ggarrange(
   ncol = 1, nrow = 4,
   heights = c(1, 0.8, 0.9, 0.8),
   labels = c("A", "B", "C", "D"),
-  font.label = list(size = 30),
+  font.label = list(size = 24.7),
   align = "hv"
 )
 print(p_main_4panel)
@@ -882,7 +887,7 @@ p_supp_4panel <- ggarrange(
   ncol = 1, nrow = 4,
   heights = c(1, 0.8, 0.9, 0.8),
   labels = c("A", "B", "C", "D"),
-  font.label = list(size = 30),
+  font.label = list(size = 24.7),
   align = "hv"
 )
 print(p_supp_4panel)
@@ -898,11 +903,11 @@ row (A, conc); pool (grain / stover) appears as a facet strip on A and B.
 Brackets are drawn only when the unified pooled-Genotype FDR is < 0.05.
 
 ```{r plot-inv4m-cell-helper}
-pal_geno <- c("CTRL" = "gold", "Inv4m" = "purple4")
+pal_geno <- c("CTRL" = "grey40", "Inv4m" = "#0072B2")  # STYLE: the lines have their own colours (gold and purple mean +P and -P)
 
 plot_inv4m_cell <- function(mineral_name, metric, pool_name = NULL,
                             show_title = FALSE, show_ylab = TRUE,
-                            base_size = 18, log_scale = FALSE) {
+                            base_size = 16.8, log_scale = FALSE) {  # STYLE: canvas 14 in
   if (metric == "conc") {
     d <- to_plot_conc %>% filter(mineral == mineral_name, pool == pool_name)
     s <- genotype.conc.ttest %>% filter(mineral == mineral_name, pool == pool_name)
@@ -932,9 +937,10 @@ plot_inv4m_cell <- function(mineral_name, metric, pool_name = NULL,
   p <- ggplot(d, aes(x = Genotype, y = .data[[y_var]], colour = Genotype)) +
     geom_boxplot(width = 0.5, linewidth = 1, outlier.shape = NA) %>%
       with_shadow(colour = "black", x_offset = 0, y_offset = 0, sigma = 1) +
-    geom_quasirandom(size = 1.2) %>%
+    geom_quasirandom(aes(shape = Genotype), size = 1.2) %>%
       with_shadow(colour = "black", x_offset = 0, y_offset = 0, sigma = 1) +
     scale_colour_manual(values = pal_geno) +
+    scale_shape_manual(values = c("CTRL" = 16, "Inv4m" = 17)) +  # STYLE: CTRL circles, Inv4m triangles
     scale_x_discrete(labels = c("CTRL" = "CTRL", "Inv4m" = "<i>Inv4m</i>")) +
     labs(
       title = if (show_title) mineral_name
@@ -959,16 +965,17 @@ plot_inv4m_cell <- function(mineral_name, metric, pool_name = NULL,
   if (nrow(s) > 0) {
     p <- p + stat_pvalue_manual(
       s, label = "p.adj.signif",
-      size = 8, bracket.size = 1, hide.ns = TRUE
+      size = 6.2, bracket.size = 1, hide.ns = TRUE
     )
   }
 
   p + theme_classic(base_size = base_size) +
     theme(
       legend.position = "none",
-      axis.text.x = element_markdown(face = "bold", size = rel(1.0), color = "black"),
-      axis.title.y = element_text(face = "bold", size = rel(0.9)),
-      plot.title = element_text(face = "bold", size = rel(1.55), hjust = 0.5),
+      axis.text.x = element_markdown(size = rel(1.0), color = "black"),  # STYLE: plain, 7 pt in print
+      axis.text.y = element_text(color = "black"),
+      axis.title.y = element_text(color = "black", size = rel(0.97)),  # STYLE: plain, 8.5 pt in print
+      plot.title = element_text(face = "bold", size = rel(1.15), hjust = 0.5),  # STYLE: 10 pt in print
       strip.text = element_text(face = "bold", size = rel(0.9)),
       strip.background = element_blank()
     )
@@ -1010,7 +1017,7 @@ p_inv4m_effects <- ggarrange(
   ncol = 1, nrow = 4,
   heights = c(1, 1, 1, 1),
   labels = c("A", "B", "C", "D"),
-  font.label = list(size = 30)
+  font.label = list(size = 23.1)
 )
 
 print(p_inv4m_effects)

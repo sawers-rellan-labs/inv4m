@@ -56,6 +56,7 @@ stages and phosphorus treatments using total ion current (TIC) normalization.
 ```{r libraries}
 library(edgeR)
 library(ggplot2)
+source(here::here("scripts/utils/paper_style_shims.R"))  # STYLE: axis numbers in black
 library(limma)
 library(dplyr)
 library(tidyr)
@@ -102,7 +103,7 @@ plant_csv <- file.path(paths$data, "22_NCS_PSU_LANGEBIO_FIELDS_PSU_P_field.csv")
 
 psu <- read.csv(plant_csv) %>%
   dplyr::rename(Genotype = "Who.What", rowid = "P22.") %>%
-  filter(Genotype %in% c("CTRL", "INV4M")) %>%
+  filter(Genotype %in% c("CTRL", "INV4", "INV4M")) %>%  # RERUN: the field sheet export labels the inversion line INV4
   droplevels()
 
 sampleInfo <- read.csv(file.path(paths$data, "PSU2022_metadata.csv")) %>%
@@ -120,12 +121,15 @@ sampleInfo$leaf_group[sampleInfo$leaf_tissue > 2] <- "basal"
 
 sampleInfo$tube <- gsub("L|R", "S", sampleInfo$top_tag, perl = TRUE)
 
-ms_order <- read.csv(file.path(paths$data, "PSU-PHO22_ms_order.csv"))
+# RERUN: the injection order file (PSU-PHO22_ms_order.csv) was not found. A two-level run batch
+# (the two halves of the overnight run, separated by the signal step at midnight) stands in for it.
+# Source of the grouping and its check against the data: build_run_batch.R.
+ms_order <- read.csv(file.path(paths$data, "PSU-PHO22_ms_run_batch.csv"))
 ms_order$tube <- gsub("L|R", "S", ms_order$top_tag, perl = TRUE)
+ms_order$run_batch <- factor(ms_order$run_batch)
 
-# Only get injection_order from ms_order to avoid duplicate columns
 sampleInfo <- sampleInfo %>%
-  dplyr::inner_join(ms_order %>% select(tube, injection_order), by = "tube") %>%
+  dplyr::inner_join(ms_order %>% select(tube, run_batch), by = "tube") %>%
   distinct()
 
 cat("Sample info loaded:", nrow(sampleInfo), "samples\n")
@@ -140,7 +144,7 @@ raw$tube <- gsub("L|R", "S", raw$tube, perl = TRUE)
 
 pheno <- sampleInfo %>%
   select(rowid, tube, Rep, Plot:Plot_Row, Treatment:leaf_tissue, 
-         leaf_group, injection_order) %>%
+         leaf_group, run_batch) %>%
   inner_join(raw %>% select(tube, DGDG_34_0:TG_58_5)) %>%
   mutate(
     block = as.factor(Rep),
@@ -154,7 +158,7 @@ pheno <- sampleInfo %>%
     values_fill = 0
   ) %>%
   select(rowid, tube:Plot_Row, block, block_6:block_12, 
-         injection_order, everything())
+         run_batch, everything())
 
 levels(pheno$Treatment) <- c("+P", "-P")
 
@@ -360,10 +364,10 @@ ggplot(mds_qc_data,
 ```{r mds_injection, fig.width=10, fig.height=8}
 mds12_qc <- ggplot(mds_qc_data %>% filter(!filtered_out), 
        aes(x = dim1, y = dim2, 
-           fill = injection_order, 
+           fill = run_batch, 
            shape = Treatment)) +
   geom_point(size = 4, color ="transparent") +
-  scale_fill_viridis_c(option = "plasma") +
+  scale_fill_viridis_d(option = "plasma", end = 0.8) +
   scale_shape_manual(values = c(21, 25)) +
   labs(
     x = paste0("dim1 (", round(100 * mds_all$var.explained[1]), "%)"),
@@ -372,11 +376,10 @@ mds12_qc <- ggplot(mds_qc_data %>% filter(!filtered_out),
    # title = "MDS: Injection Order Effect"
   ) +
     guides(
-    fill = guide_colourbar(
-      title="Mass Spectrometry Injection Order",
+    fill = guide_legend(
+      title = "Mass spectrometry run batch",
       direction = "horizontal",
-      barwidth = 15, 
-      barheight = 1, 
+      override.aes = list(shape = 22, size = 6),
       title.position = "top", 
       title.hjust = 0.5),
     shape = guide_legend(
@@ -386,9 +389,10 @@ mds12_qc <- ggplot(mds_qc_data %>% filter(!filtered_out),
     ) +
   coord_equal()+ 
   theme_classic(base_size = 15) +
-  theme(legend.position = "top")
-cor(mds_qc_data$dim1, mds_qc_data$injection_order, use="complete.obs")
-cor.test(mds_qc_data$dim1, mds_qc_data$injection_order, use="complete.obs")
+  theme(legend.position = "top", legend.box = "vertical", legend.margin = margin(0, 0, 0, 0))  # STYLE: legends stacked
+# RERUN: share of dim 1 explained by the two-level run batch
+cat("R2 of dim1 ~ run_batch:", summary(lm(dim1 ~ run_batch, mds_qc_data))$r.squared, "\n")
+print(t.test(dim1 ~ run_batch, mds_qc_data))
 
 print(mds12_qc)
 ```
@@ -538,13 +542,13 @@ plot1_composition <- leaf_composition %>%
   ) +
   facet_grid(rows = vars(Treatment), cols = vars(head_group), 
              scales = "free_x", space = "free_x") +
-  theme_classic2(base_size = 14) +
+  theme_classic2(base_size = 11.7) +  # STYLE: 8.5 pt in print
   theme(
     axis.title.x = element_blank(),
-    axis.text.x = element_text(angle = 0, hjust = 0.5, size = 13, face = "bold"),
+    axis.text.x = element_text(angle = 0, hjust = 0.5, size = 9.6, colour = "black"),  # STYLE: plain, 7 pt
     strip.background = element_blank(),
-    strip.text.x = element_text(angle = 0, size = 25, face = "bold"),
-    strip.text.y = element_text(angle = 0, size = 25, face = "bold"),
+    strip.text.x = element_text(angle = 0, size = 13.7, face = "bold"),  # STYLE: 10 pt bold
+    strip.text.y = element_text(angle = 0, size = 12.4, face = "bold"),  # STYLE: 9 pt bold
     legend.position = "none"
   )
 
@@ -617,10 +621,10 @@ plot2_treatment_effect <- treatment_comparison %>%
     y = expression(log[2]~"FC (-P / +P)")
   ) +
   facet_grid(cols = vars(head_group), scales = "free_x", space = "free_x") +
-  theme_classic2(base_size = 14) +
+  theme_classic2(base_size = 11.7) +  # STYLE: 8.5 pt in print
   theme(
     axis.title.x = element_blank(),
-    axis.text.x = element_text(angle = 0, hjust = 0.5, size = 13, face = "bold"),
+    axis.text.x = element_text(angle = 0, hjust = 0.5, size = 9.6, colour = "black"),  # STYLE: plain, 7 pt
     strip.background = element_blank(),
     strip.text.x = element_blank(),
   )
@@ -716,13 +720,13 @@ plot3_leaf_relative <- class_leaf_ratio_treatment %>%
   ) +
   facet_grid(rows = vars(Treatment), cols = vars(head_group), 
              scales = "free_x", space = "free_x") +
-  theme_classic2(base_size = 14) +
+  theme_classic2(base_size = 11.7) +  # STYLE: 8.5 pt in print
   theme(
     axis.title.x = element_blank(),
-    axis.text.x = element_text(angle = 0, hjust = 0.5, size = 13, face = "bold"),
+    axis.text.x = element_text(angle = 0, hjust = 0.5, size = 9.6, colour = "black"),  # STYLE: plain, 7 pt
     strip.background = element_blank(),
     strip.text.x = element_blank(),
-    strip.text.y = element_text(angle = 0, size = 25, face = "bold"),
+    strip.text.y = element_text(angle = 0, size = 12.4, face = "bold"),  # STYLE: 9 pt bold
     legend.position = "none"
   )
 
@@ -730,11 +734,13 @@ plot3_leaf_relative <- class_leaf_ratio_treatment %>%
 # Combine all three plots
 final_combined <- plot_grid(
   plot1_composition,
-  plot2_treatment_effect,
+  # RERUN: space above panel B so that its letter clears the axis title
+  plot2_treatment_effect + theme(plot.margin = margin(36, 5.5, 5.5, 5.5),
+                                 axis.title.y = element_text(size = 11.7)),
   plot3_leaf_relative,
   ncol = 1,
   labels = c("A", "B", "C"),
-  label_size = 25,
+  label_size = 16.5,  # STYLE: 12 pt in print
   rel_heights = c(1, 0.5, 1),
   align = "v",
   axis = "lr"
@@ -748,6 +754,9 @@ ggsave(
   height = 10,
   dpi = 150
 )
+# RERUN: PNG twin drawn by R, for viewing and for the composite figures
+ggsave(file.path(paths$figures, "lipid_composition_combined_final.png"), plot = final_combined,
+       width = 10, height = 10, units = "in", dpi = 300, bg = "white")
 cat("\nFinal combined plot created and saved\n")
 
 print(final_combined)
@@ -789,18 +798,19 @@ axes of variation.
 ```{r mds_factors, fig.width=14, fig.height=10}
 p1 <- ggplot(d, aes(x = dim2, y = dim3, color = Treatment)) +
   geom_point(size = 3)  +
+  scale_color_manual(values = c("+P" = "gold", "-P" = "purple4")) +  # STYLE: treatment colours of the paper
   xlab(paste0("dim2 (", round(100 * mds$var.explained[2]), "%)")) +
   ylab(paste0("dim3 (", round(100 * mds$var.explained[3]), "%)")) +
   theme_classic(base_size = 15) 
 
 
 p2 <- ggplot(d, aes(x = dim2, y = dim3,
-                    color = injection_order)) +
+                    color = run_batch)) +
   geom_point(size = 3) +
-    scale_color_viridis_c(option = "plasma") +
+    scale_color_viridis_d(option = "plasma", end = 0.8) +
   xlab(paste0("dim2 (", round(100 * mds$var.explained[2]), "%)")) +
   ylab(paste0("dim3 (", round(100 * mds$var.explained[3]), "%)")) +
-  labs(color= "Injection\norder") +
+  labs(color= "Run\nbatch") +
   theme_classic(base_size = 15)  
 
 p3 <- ggplot(d, aes(x = dim2, y = dim3, color = decimal_time)) +
@@ -825,6 +835,8 @@ p4 <- ggplot(d, aes(x = dim2, y = dim3, color = COLLECTOR)) +
 p5 <- ggplot(d, aes(x = dim2, y = dim3, color = Genotype)) +
   geom_point(size = 3) +
   theme_classic(base_size = 15)  +
+  scale_color_manual(values = c("grey40", "#0072B2"), labels = function(x) ifelse(toupper(x) == "INV4M", "<i>Inv4m</i>", x)) +  # STYLE: line colours of the paper (CTRL grey, Inv4m blue)
+  theme(legend.text = ggtext::element_markdown()) +
   xlab(paste0("dim2 (", round(100 * mds$var.explained[2]), "%)")) +
   ylab(paste0("dim3 (", round(100 * mds$var.explained[3]), "%)")) +
   labs(color="Genotype")
@@ -848,15 +860,15 @@ sup_fig <- ggarrange(
   ncol=2, 
   widths = c(0.7,1),
   labels="AUTO",
-  font.label = list(size = 25))
+  font.label = list(size = 20.6))  # STYLE: 12 pt in print
 
 # Save combined plot
 ggsave(
   file.path(paths$figures, "sup_fig_7.png"),
   sup_fig,
-  width = 16,
-  height = 9,
-  dpi = 150
+  width = 12.5,  # STYLE: canvas 12.5 x 7.03 in (was 16 x 9): ticks print at 7 pt
+  height = 7.03,
+  dpi = 300, bg = "white"
 )
 
 cat("\nFinal combined plot created and saved\n")
@@ -893,7 +905,7 @@ lipid_MDS_23 <- d %>%
   ) +
   theme_classic2(base_size = base_size) +
   theme(
-    plot.title = element_text(hjust = 0.5),
+    plot.title = element_text(hjust = 0.5, face = "bold", size = rel(1.03)),  # STYLE: 9 pt bold in print
     axis.text.x = element_blank(),  # Remove x-axis labels
     axis.ticks.x = element_blank(), # Remove x-axis ticks
     axis.text.y = element_blank(),  # Remove y-axis labels
@@ -988,11 +1000,26 @@ technical covariates.
 d$Treatment <- factor(d$Treatment, levels = c("+P", "-P"))
 d$leaf_tissue_c <- scale(d$leaf_tissue, center = TRUE, scale = FALSE)
 
-design <- model.matrix(
-  ~ Plot_Row + injection_order + leaf_tissue_c * Treatment + 
-    Genotype * Treatment + leaf_tissue_c * Genotype,
-  d
+# RERUN: same model structure as the expression reanalysis. The run batch replaces the injection
+# order; treatment and genotype are coded -0.5 / +0.5, so that every main effect is averaged over the
+# other factor (the interaction coefficients are the same as with reference coding). Column names
+# are kept as in the submitted notebook.
+lc <- as.numeric(d$leaf_tissue_c)
+p_code <- ifelse(d$Treatment == "-P", 0.5, -0.5)
+g_code <- ifelse(d$Genotype == levels(factor(d$Genotype))[1], -0.5, 0.5)
+stopifnot(levels(factor(d$Genotype))[1] == "CTRL", nlevels(d$run_batch) == 2)
+design <- cbind(
+  "(Intercept)" = 1,
+  "Plot_Row" = d$Plot_Row,
+  "run_batch" = ifelse(d$run_batch == levels(d$run_batch)[2], 0.5, -0.5),
+  "leaf_tissue_c" = lc,
+  "Treatment-P" = p_code,
+  "GenotypeINV4M" = g_code,
+  "leaf_tissue_c:Treatment-P" = lc * p_code,
+  "Treatment-P:GenotypeINV4M" = p_code * g_code,
+  "leaf_tissue_c:GenotypeINV4M" = lc * g_code
 )
+rownames(design) <- colnames(y_ion)
 
 cat("Design matrix dimensions:", dim(design), "\n")
 cat("\nCoefficients in model:\n")
@@ -1019,7 +1046,11 @@ cat("Voom transformation complete\n")
 **Approach**: Define blocks as Treatment × Plot_Column interaction and 
 estimate consensus correlation.
 ```{r block_correlation}
-block <- interaction(d$Treatment, d$Plot_Column)
+# RERUN: the block is the plant (the leaves of a plant are correlated; treatment, genotype and
+# field position are constant within a plant)
+block <- factor(d$RNA_Plant)
+cat("Samples:", ncol(voomR), " plants:", nlevels(block), "\n")
+print(table(table(block)))
 
 corfit <- duplicateCorrelation(voomR, design, block = block)
 
@@ -1033,7 +1064,10 @@ cat("Consensus correlation:", corfit$consensus.correlation, "\n")
 fit <- lmFit(voomR, design, block = block, 
              correlation = corfit$consensus.correlation)
 
-ebfit <- eBayes(fit)
+ebfit <- eBayes(fit, robust = TRUE)  # RERUN: robust empirical Bayes
+# RERUN: keep the model inputs, so that the effect of each model change can be checked separately
+saveRDS(list(y_ion = y_ion, d = as.data.frame(d), design = design),
+        file.path(paths$intermediate, "lipid_model_inputs_rerun.rds"))
 
 cat("Model fitted:", nrow(fit$coefficients), "lipids ×", 
     ncol(fit$coefficients), "coefficients\n")
@@ -1069,7 +1103,7 @@ extract_predictor_effects <- function(ebfit, predictor_map) {
     idx <- coef_indices[i]
     tt <- topTable(ebfit, coef = idx, sort.by = "none", n = Inf)
     
-    crit_value <- qt(0.975, ebfit$df.residual + ebfit$df.prior)
+    crit_value <- qt(0.975, ebfit$df.total)  # RERUN: df.total (robust fit)
     std_errors <- ebfit$stdev.unscaled[, idx] * sqrt(ebfit$s2.post)
     
     tt$upper <- tt$logFC + crit_value * std_errors
@@ -1194,6 +1228,19 @@ cat("=== Analysis Complete ===\n")
 cat("Results exported to intermediate/\n")
 ```
 
+```{r export_effects_rerun}
+# RERUN: full effect tables. The first one (all lipids, three predictors) is the input of the
+# local lipid enrichment; the second one holds the genotype terms for the supplementary table.
+write.csv(effects_df, file.path(paths$intermediate, "lipid_effects_all_rerun.csv"), row.names = FALSE)
+geno_coefs <- c("GenotypeINV4M", "Treatment-P:GenotypeINV4M", "leaf_tissue_c:GenotypeINV4M")
+geno_effects <- do.call(rbind, lapply(geno_coefs, function(k) {
+  tt <- limma::topTable(ebfit, coef = k, number = Inf, sort.by = "none", confint = TRUE)
+  cbind(predictor = k, response = rownames(tt), tt)
+}))
+write.csv(geno_effects, file.path(paths$intermediate, "lipid_effects_genotype_terms_rerun.csv"),
+          row.names = FALSE)
+```
+
 # Volcano Plots
 
 ## Custom Legend Function
@@ -1264,7 +1311,8 @@ lipid_volcano_3 <- plot_data %>%
   )) +
   ylab(expression(-log[10](italic(FDR)))) +
   xlab(expression(log[2]("Fold Change"))) +
-  geom_point(alpha = 0.7, shape = 21, color = "white") +
+  geom_point(alpha = 0.7, shape = 21, color = "white",
+             size = 1.5 * base_size / 11) +  # RERUN: default point size of ggplot2 >= 4.0, written out
   scale_fill_manual(
     name = "",
     values = c("#00AFBB", "grey", "#bb0c00"),
@@ -1390,6 +1438,17 @@ plot_data_2 <- effects_df %>%
   droplevels() %>%
   inner_join(sp, by = c(response = "colname"))
 
+# RERUN: label table for the two aligned columns
+label_size_2 <- 6.4  # STYLE: 5.3 pt in print on the 25 in canvas (as before on the 18 in canvas)
+rng2 <- plot_data_2 %>%
+  group_by(predictor) %>%
+  summarise(x_lo = min(logFC), x_hi = max(logFC), .groups = "drop") %>%
+  mutate(x_left = x_lo - 0.12 * (x_hi - x_lo), x_right = x_hi + 0.12 * (x_hi - x_lo))
+lab2 <- label_data %>%
+  filter(predictor != "Leaf:-P", !is.na(label), label != "") %>%
+  droplevels() %>%
+  inner_join(rng2, by = "predictor")
+
 volcano_2 <- plot_data_2 %>%
   ggplot(aes(
     x = logFC,
@@ -1400,62 +1459,29 @@ volcano_2 <- plot_data_2 %>%
   )) +
   ylab(expression(-log[10](italic(FDR)))) +
   xlab(expression(log[2]("Fold Change"))) +
-  geom_point(alpha = 0.7, shape = 21, color = "white") +
+  geom_point(alpha = 0.7, shape = 21, color = "white",
+             size = 1.5 * base_size / 11) +  # RERUN: default point size of ggplot2 >= 4.0, written out
   scale_fill_manual(
     name = "",
     values = c("#00AFBB", "grey", "#bb0c00"),
-    labels = c("Downregulated", "Bellow threshold", "Upregulated")
+    labels = c("Downregulated", "Below threshold", "Upregulated")  # RERUN: spelling
   ) +
+  # RERUN: the submitted label positions (xlim per panel) were set by hand for the submitted
+  # results. Here the labels go in two aligned columns per panel, at positions taken from the data.
   geom_text_repel(
-    data = label_data %>% 
-      filter(predictor == "Leaf", regulation == "Downregulated", 
-             !is.na(label), label != ""),
-    force = force,
-    fontface = "bold",
-    size = label_size,
-    segment.color = "grey",
-    min.segment.length = 0,
-    xlim = c(NA, -0.5),
-    max.overlaps = 20,
+    data = lab2 %>% filter(regulation == "Downregulated"),
+    nudge_x = with(lab2 %>% filter(regulation == "Downregulated"), x_left - logFC),
+    direction = "y", hjust = 1, fontface = "bold", size = label_size_2,
+    segment.color = "grey", segment.size = 0.3, min.segment.length = 0,
+    box.padding = 0.08, force = 0.5, max.overlaps = Inf, max.iter = 1e5, seed = 1,
     key_glyph = draw_key_custom
   ) +
   geom_text_repel(
-    data = label_data %>% 
-      filter(predictor == "Leaf", regulation == "Upregulated", 
-             !is.na(label), label != ""),
-    force = force,
-    fontface = "bold",
-    size = label_size,
-    segment.color = "grey",
-    min.segment.length = 0,
-    xlim = c(0.5, NA),
-    #max.overlaps = 20,
-    key_glyph = draw_key_custom
-  ) +
-  geom_text_repel(
-    data = label_data %>% 
-      filter(predictor == "-P", regulation == "Downregulated", 
-             !is.na(label), label != ""),
-    force = force,
-    fontface = "bold",
-    size = label_size,
-    direction = "y",
-    segment.color = "grey",
-    xlim = c(NA, -5),
-    #max.overlaps = 0,
-    key_glyph = draw_key_custom
-  ) +
-  geom_text_repel(
-    data = label_data %>% 
-      filter(predictor == "-P", regulation == "Upregulated", 
-             !is.na(label), label != ""),
-    force = force,
-    fontface = "bold",
-    size = label_size,
-    direction = "y",
-    segment.color = "grey",
-    xlim = c(3, NA),
-    max.overlaps = 20,
+    data = lab2 %>% filter(regulation == "Upregulated"),
+    nudge_x = with(lab2 %>% filter(regulation == "Upregulated"), x_right - logFC),
+    direction = "y", hjust = 0, fontface = "bold", size = label_size_2,
+    segment.color = "grey", segment.size = 0.3, min.segment.length = 0,
+    box.padding = 0.08, force = 0.5, max.overlaps = Inf, max.iter = 1e5, seed = 1,
     key_glyph = draw_key_custom
   ) +
   scale_color_manual(
@@ -1469,19 +1495,21 @@ volcano_2 <- plot_data_2 %>%
                          reverse = TRUE),
     fill = "none"
   ) +
-  scale_y_continuous(expand = expansion(mult = c(0, 0.3))) +
-  scale_x_continuous(expand = expansion(mult = c(0.3, 0.02))) +
+  scale_y_continuous(expand = expansion(mult = c(0, 0.04))) +  # RERUN: legend is above the panels
+  scale_x_continuous(expand = expansion(mult = c(0.55, 0.55))) +  # RERUN: room for both label columns
   theme_classic2(base_size = base_size) +
   theme(
     plot.title = element_blank(),
-    strip.text = element_markdown(size = 35),
+    strip.text = element_markdown(size = 31, face = "bold"),  # STYLE: 9 pt bold in print
     strip.background = element_blank(),
-    axis.title = element_text(size = 25),
-    legend.position = c(0.19, 0.99),
+    axis.title = element_text(size = 29),  # STYLE: 8.5 pt in print
+    legend.position = "top",  # RERUN: above the panels, clear of the label columns
+    legend.margin = margin(0, 0, 0, 0),
+    legend.box.margin = margin(0, 0, -12, 0),
     legend.background = element_rect(fill = "transparent"),
     legend.spacing = unit(0, "line"),
     legend.box.spacing = unit(0, "line"),
-    legend.text = element_text(size = 20),
+    legend.text = element_text(size = 24),  # STYLE: 7 pt in print
   )
 
 print(volcano_2)
@@ -1520,11 +1548,12 @@ volcano_leafP <- plot_data_leafP %>%
   ylab(expression(-log[10](italic(FDR)))) +
   xlab(expression(log[2]("Fold Change"))) +
   ylim(0, 5) +
-  geom_point(alpha = 0.7, shape = 21, color = "white") +
+  geom_point(alpha = 0.7, shape = 21, color = "white",
+             size = 1.5 * base_size / 11) +  # RERUN: default point size of ggplot2 >= 4.0, written out
   scale_fill_manual(
     name = "",
     values = c("#00AFBB", "grey", "#bb0c00"),
-    labels = c("Downregulated", "Bellow threshold", "Upregulated")
+    labels = c("Downregulated", "Below threshold", "Upregulated")  # RERUN: spelling
   ) +
   geom_text_repel(
     data = plot_data_leafP %>% 
@@ -1565,7 +1594,7 @@ volcano_leafP <- plot_data_leafP %>%
     strip.text = element_markdown(size = 35),
     legend.position = "none",
     legend.background = element_rect(fill = "transparent"),
-    axis.title = element_text(size = 25),
+    axis.title = element_text(size = 29),  # STYLE: 8.5 pt in print
     legend.spacing = unit(0, "line"),
     legend.box.spacing = unit(0, "line"),
     legend.text = element_text(size = 20),
@@ -1578,8 +1607,8 @@ print(volcano_leafP)
 ggsave(
   filename = file.path(paths$figures, "lipid_volcano_leafP_TIC.png"),
   plot = volcano_leafP,
-  height = 7,
-  width = 7,
+  height = 9.7,  # STYLE: canvas 9.7 in (was 7): base 30 prints at 8.7 pt and ticks at 7 pt in S7 Fig
+  width = 9.7,
   units = "in",
   dpi = 150
 )
@@ -2073,8 +2102,10 @@ create_trajectory_6panel <- function(lipid_data,
     theme_classic(base_size = base_size) +
     theme(
       strip.background = element_blank(),
-      strip.text = element_text( size = 25),
+      strip.text = element_text(size = 29, face = "bold"),  # STYLE: 8.5 pt bold in print
       legend.position = "top",
+      legend.margin = margin(0, 0, 0, 0),       # RERUN: close the gap under the legend
+      legend.box.spacing = unit(0, "pt"),       # RERUN
       legend.title = element_blank(),
       legend.background = element_rect(fill = "transparent"),
       panel.spacing = unit(0.5, "lines")
@@ -2093,9 +2124,9 @@ p_trajectory_6 <- create_trajectory_6panel(
 ggsave(
   filename = file.path(paths$figures, "lipid_trajectory_6panel.png"),
   plot = p_trajectory_6,
-  width = 18,
-  height = 6,
-  dpi = 300
+  width = 25,  # STYLE: canvas 25 x 8.33 in (was 18 x 6): ticks print at 7 pt
+  height = 8.33,
+  dpi = 220
 )
 
 saveRDS(p_trajectory_6, file.path(paths$intermediate, "lipid_trajectory_6panel.rds"))
