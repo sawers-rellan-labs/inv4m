@@ -65,7 +65,8 @@ effects_df <- read.csv(file.path(paths$intermediate, "predictor_effects_leaf_int
 
 # Load curated labels
 curated <- read.csv(file.path(paths$data, "selected_DEGs_curated_locus_label_2.csv")) %>%
-  dplyr::select(gene, locus_label)
+  dplyr::select(gene, locus_label) %>%
+  dplyr::distinct(gene, .keep_all = TRUE)  # ORIGINALS: one label per gene (first listed), as in the expression notebook
 
 effects_df$locus_label[effects_df$locus_label == "A0A1D6NG77"] <- NA
 

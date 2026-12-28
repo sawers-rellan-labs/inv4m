@@ -121,15 +121,14 @@ sampleInfo$leaf_group[sampleInfo$leaf_tissue > 2] <- "basal"
 
 sampleInfo$tube <- gsub("L|R", "S", sampleInfo$top_tag, perl = TRUE)
 
-# RERUN: the injection order file (PSU-PHO22_ms_order.csv) was not found. A two-level run batch
-# (the two halves of the overnight run, separated by the signal step at midnight) stands in for it.
-# Source of the grouping and its check against the data: build_run_batch.R.
-ms_order <- read.csv(file.path(paths$data, "PSU-PHO22_ms_run_batch.csv"))
+# ORIGINALS: Fausto's injection order file (delivered 2026-12-28) replaces the two-level run batch
+# stand-in of the rerun, as in the submitted notebook.
+ms_order <- read.csv(file.path(paths$data, "PSU-PHO22_ms_order.csv"))
 ms_order$tube <- gsub("L|R", "S", ms_order$top_tag, perl = TRUE)
-ms_order$run_batch <- factor(ms_order$run_batch)
 
+# Only get injection_order from ms_order to avoid duplicate columns
 sampleInfo <- sampleInfo %>%
-  dplyr::inner_join(ms_order %>% select(tube, run_batch), by = "tube") %>%
+  dplyr::inner_join(ms_order %>% select(tube, injection_order), by = "tube") %>%
   distinct()
 
 cat("Sample info loaded:", nrow(sampleInfo), "samples\n")
@@ -144,7 +143,7 @@ raw$tube <- gsub("L|R", "S", raw$tube, perl = TRUE)
 
 pheno <- sampleInfo %>%
   select(rowid, tube, Rep, Plot:Plot_Row, Treatment:leaf_tissue, 
-         leaf_group, run_batch) %>%
+         leaf_group, injection_order) %>%
   inner_join(raw %>% select(tube, DGDG_34_0:TG_58_5)) %>%
   mutate(
     block = as.factor(Rep),
@@ -158,7 +157,7 @@ pheno <- sampleInfo %>%
     values_fill = 0
   ) %>%
   select(rowid, tube:Plot_Row, block, block_6:block_12, 
-         run_batch, everything())
+         injection_order, everything())
 
 levels(pheno$Treatment) <- c("+P", "-P")
 
@@ -364,10 +363,10 @@ ggplot(mds_qc_data,
 ```{r mds_injection, fig.width=10, fig.height=8}
 mds12_qc <- ggplot(mds_qc_data %>% filter(!filtered_out), 
        aes(x = dim1, y = dim2, 
-           fill = run_batch, 
+           fill = injection_order, 
            shape = Treatment)) +
   geom_point(size = 4, color ="transparent") +
-  scale_fill_viridis_d(option = "plasma", end = 0.8) +
+  scale_fill_viridis_c(option = "plasma") +
   scale_shape_manual(values = c(21, 25)) +
   labs(
     x = paste0("dim1 (", round(100 * mds_all$var.explained[1]), "%)"),
@@ -376,10 +375,11 @@ mds12_qc <- ggplot(mds_qc_data %>% filter(!filtered_out),
    # title = "MDS: Injection Order Effect"
   ) +
     guides(
-    fill = guide_legend(
-      title = "Mass spectrometry run batch",
+    fill = guide_colourbar(
+      title = "Mass spectrometry injection order",
       direction = "horizontal",
-      override.aes = list(shape = 22, size = 6),
+      barwidth = 15,
+      barheight = 1,
       title.position = "top", 
       title.hjust = 0.5),
     shape = guide_legend(
@@ -390,9 +390,9 @@ mds12_qc <- ggplot(mds_qc_data %>% filter(!filtered_out),
   coord_equal()+ 
   theme_classic(base_size = 15) +
   theme(legend.position = "top", legend.box = "vertical", legend.margin = margin(0, 0, 0, 0))  # STYLE: legends stacked
-# RERUN: share of dim 1 explained by the two-level run batch
-cat("R2 of dim1 ~ run_batch:", summary(lm(dim1 ~ run_batch, mds_qc_data))$r.squared, "\n")
-print(t.test(dim1 ~ run_batch, mds_qc_data))
+# ORIGINALS: correlation of dim 1 with the injection order, as in the submitted notebook
+cat("r of dim1 with injection order:", cor(mds_qc_data$dim1, mds_qc_data$injection_order, use = "complete.obs"), "\n")
+print(cor.test(mds_qc_data$dim1, mds_qc_data$injection_order, use = "complete.obs"))
 
 print(mds12_qc)
 ```
@@ -805,12 +805,12 @@ p1 <- ggplot(d, aes(x = dim2, y = dim3, color = Treatment)) +
 
 
 p2 <- ggplot(d, aes(x = dim2, y = dim3,
-                    color = run_batch)) +
+                    color = injection_order)) +
   geom_point(size = 3) +
-    scale_color_viridis_d(option = "plasma", end = 0.8) +
+    scale_color_viridis_c(option = "plasma") +
   xlab(paste0("dim2 (", round(100 * mds$var.explained[2]), "%)")) +
   ylab(paste0("dim3 (", round(100 * mds$var.explained[3]), "%)")) +
-  labs(color= "Run\nbatch") +
+  labs(color= "Injection\norder") +
   theme_classic(base_size = 15)  
 
 p3 <- ggplot(d, aes(x = dim2, y = dim3, color = decimal_time)) +
@@ -1000,18 +1000,19 @@ technical covariates.
 d$Treatment <- factor(d$Treatment, levels = c("+P", "-P"))
 d$leaf_tissue_c <- scale(d$leaf_tissue, center = TRUE, scale = FALSE)
 
-# RERUN: same model structure as the expression reanalysis. The run batch replaces the injection
-# order; treatment and genotype are coded -0.5 / +0.5, so that every main effect is averaged over the
+# RERUN: same model structure as the expression reanalysis, with the injection order as technical
+# covariate (ORIGINALS: as submitted; the rerun had used a two-level run batch until Fausto's file was
+# delivered); treatment and genotype are coded -0.5 / +0.5, so that every main effect is averaged over the
 # other factor (the interaction coefficients are the same as with reference coding). Column names
 # are kept as in the submitted notebook.
 lc <- as.numeric(d$leaf_tissue_c)
 p_code <- ifelse(d$Treatment == "-P", 0.5, -0.5)
 g_code <- ifelse(d$Genotype == levels(factor(d$Genotype))[1], -0.5, 0.5)
-stopifnot(levels(factor(d$Genotype))[1] == "CTRL", nlevels(d$run_batch) == 2)
+stopifnot(levels(factor(d$Genotype))[1] == "CTRL", is.numeric(d$injection_order), !anyNA(d$injection_order))
 design <- cbind(
   "(Intercept)" = 1,
   "Plot_Row" = d$Plot_Row,
-  "run_batch" = ifelse(d$run_batch == levels(d$run_batch)[2], 0.5, -0.5),
+  "injection_order" = d$injection_order,  # ORIGINALS: numeric injection order, as submitted
   "leaf_tissue_c" = lc,
   "Treatment-P" = p_code,
   "GenotypeINV4M" = g_code,

@@ -27,7 +27,7 @@ fdrP <- bh(fl$p.value[, cP]); upL <- rownames(fl)[fdrP < 0.05 & fl$coefficients[
 frac_all <- sweep(L$y_ion$counts, 2, colSums(L$y_ion$counts), "/"); cls <- sub("_.*", "", rownames(frac_all))
 phospho <- c("PC", "PE", "PG", "PI", "LPC", "LPE"); glyco <- c("MGDG", "DGDG", "SQDG", "DGGA")
 csum_all <- function(k) log2(colSums(frac_all[cls %in% k, , drop = FALSE]))
-la <- data.frame(plant = d$plant, leaf_c = Dl[, cL], P = Dl[, cP], geno = Dl[, "GenotypeINV4M"], row = Dl[, "Plot_Row"], batch = Dl[, "run_batch"],
+la <- data.frame(plant = d$plant, leaf_c = Dl[, cL], P = Dl[, cP], geno = Dl[, "GenotypeINV4M"], row = Dl[, "Plot_Row"], batch = Dl[, "injection_order"],
                  lipid_remodelling = colMeans(z(vl$E)[upL, ]) - colMeans(z(vl$E)[dnL, ]),
                  lipid_glyco_to_phospho = csum_all(glyco) - csum_all(phospho), lipid_TG_share = csum_all("TG"))
 ra <- data.frame(plant = tg$plant, leaf_c = D[, cL], P = D[, cP], geno = D[, gcol], row = D[, "Plot_Row"],

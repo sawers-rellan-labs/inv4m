@@ -1,3 +1,4 @@
+# Lipid model with injection order (PSU-PHO22_ms_order.csv) as covariate.
 # Check asked for in the draft: does the lipid result depend on the tube whose RNA library was a
 # mixture of two samples (leaf 1 of plant 3059)? Refit the final lipid model without that tube.
 # Usage: Rscript lipid_drop_mixed_tube.R <lipid_model_inputs_rerun.rds> <out.csv>
@@ -7,12 +8,12 @@ x <- readRDS(a[1]); y <- x$y_ion; d <- x$d
 cat("columns:", paste(colnames(d), collapse = " "), "\n")
 id <- which(d$row == 3059 & d$leaf_tissue == 1)
 cat("tube(s) of plant 3059 leaf 1 among the lipid samples:", length(id), "\n")
-print(d[d$row == 3059, intersect(c("tube", "top_tag", "row", "leaf_tissue", "Treatment", "Genotype", "run_batch", "RNA_Plant"), colnames(d))])
+print(d[d$row == 3059, intersect(c("tube", "top_tag", "row", "leaf_tissue", "Treatment", "Genotype", "injection_order", "RNA_Plant"), colnames(d))])
 fitm <- function(keep) {
   dd <- d[keep, ]; yy <- y[, keep]
   lc <- as.numeric(dd$leaf_tissue) - mean(as.numeric(d$leaf_tissue))
   p <- ifelse(dd$Treatment == "-P", .5, -.5); g <- ifelse(dd$Genotype == "CTRL", -.5, .5)
-  des <- cbind(Intercept = 1, Plot_Row = dd$Plot_Row, run_batch = ifelse(dd$run_batch == levels(d$run_batch)[2], .5, -.5),
+  des <- cbind(Intercept = 1, Plot_Row = dd$Plot_Row, injection_order = dd$injection_order,
                Leaf = lc, P = p, G = g, LeafP = lc * p, PG = p * g, LeafG = lc * g)
   v <- voom(yy, design = des, normalize.method = "none")
   block <- factor(dd$RNA_Plant)

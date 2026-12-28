@@ -253,7 +253,7 @@ A multidimensional scaling (MDS) of gene expression (as $log_2[\text{CPM}]$, cou
 The first dimension alone explained 27\% of the variance and was correlated with phosphorus treatment (Pearson $|r|=0.52$, \textit{t-test} $\textit{FDR} = 3.7 \times 10^{-4}$); the second (12\%) was correlated with leaf stage ($|r|=0.61$, $\textit{FDR} = 2.9 \times 10^{-5}$).
 Phosphorus (P) starvation led to a global transcriptional response: averaged over the two genotypes, 7,963 of the 24,249 genes that passed the expression filter (33\%) were differentially expressed (DEGs, $\textit{FDR} < 0.05$), 4,066 induced and 3,897 repressed, and 636 of them were strong DEGs (524 induced and 112 repressed; strong DEGs are counted among the 24,011 genes placed on chromosomes 1 to 10, see Materials and methods).
 In the more conservative mixed model, which tests the treatment against the variation between plants, 6,910 genes responded.
-\query{All figures, enrichment statistics, gene set trends and lipid statistics of this draft come from one rerun of the lab notebooks with the reanalysis model (project folder figure\_rerun; the report ``Figure rerun with the reanalysis model: what changed'' lists every change). Four lab files were not found and were replaced by computed ones, which affects the text as follows: the list of GO terms shown in Fig~\ref{fig:Figure_4}A, the gene labels in the figures, the leaf senescence gene set of Fig~\ref{fig:Figure_5} (66 genes from the published atlas in place of the lab's 63-gene file) and a two-level run batch in place of the injection order in the lipid model.}
+\query{All figures, enrichment statistics, gene set trends and lipid statistics of this draft come from one rerun of the lab notebooks with the reanalysis model (project folder figure\_rerun; the report ``Figure rerun with the reanalysis model: what changed'' lists every change). Four lab files that earlier drafts replaced by computed stand-ins are, since draft v15, Fausto's originals: the injection order of the lipid samples, the curated list of GO terms shown in Fig~\ref{fig:Figure_4}A, the curated gene labels (genes that his file does not list keep the names of the submitted figures and tables), and the photosynthesis (172 genes) and senescence hub (63 genes) lists of Fig~\ref{fig:Figure_5}. No conclusion changes. Besides PC34:2 and TG54:9, the third lipid with a leaf $\times$ $-$P interaction is now TG54:8 instead of PE34:1, and Fig~\ref{fig:Figure_4}A shows other terms of the same enrichment test.}
 The core of the response involved classic mechanisms of P mobilization and reallocation, which are conserved across plant species (Fig~\ref{fig:Figure_3}B, \ref{table::leafDEGs}).
 
 The 524 strongly induced genes were enriched in genes annotated with cellular response to phosphate starvation (GO:0016036; 30 genes where 4.5 were expected, hypergeometric test, $p = 2.3 \times 10^{-16}$, $q = 1.4 \times 10^{-13}$) (Fig~\ref{fig:Figure_4}A, \ref{table::PSRupDEGs}).
@@ -275,7 +275,7 @@ Conversely, genes associated with phosphorus-intensive processes and photosynthe
 \textit{Left}: effect of leaf stage (change per leaf stage; 2,158 strong DEGs).
 \textit{Right}: effect of phosphorus deficiency ($-\text{P}$, averaged over the two genotypes at the mean leaf stage; 636 strong DEGs).
 The x-axis is the $\log_{2}(\text{Fold Change})$ and the y-axis is the $-\log_{10}(\text{FDR})$. Strong DEGs are coloured (red, upregulated; blue, downregulated) and selected genes are labelled.
-(\textbf{C}) MDS of lipid abundance in the 43 samples, dimensions 2 and 3. Dimension 1 follows the mass spectrometry run batch (\ref{supp:Figure_S9}).
+(\textbf{C}) MDS of lipid abundance in the 43 samples, dimensions 2 and 3. Dimension 1 follows the mass spectrometry injection order (\ref{supp:Figure_S9}).
 (\textbf{D}) Volcano plots of the main effects on lipid abundance.
 \textit{Left}: effect of leaf stage. \textit{Right}: effect of phosphorus deficiency.
 Axes and thresholds as in panel B; the colour of a label gives the lipid class.
@@ -295,7 +295,7 @@ Only 12 of the 112 strongly repressed genes have a KEGG pathway annotation; the 
 \centering
 \includegraphics[width=0.85\linewidth]{figs/Figure_4.png}
 \caption{\textbf{Over-representation of annotation terms among strong DEGs and enrichment of lipid classes.}
-(\textbf{A}) Gene Ontology biological process terms over-represented among the strong DEGs of each group (columns; number of strong DEGs in parentheses). The four most significant terms of each group are shown, chosen from a list of non-redundant terms (see Materials and methods), with a dot in every group in which the term is over-represented. Dot size is the number of strong DEGs annotated with the term and colour is the $-\log_{10}$ of the $q$ value. The gene named next to a dot is the annotated strong DEG with the smallest FDR. The number of genes annotated with over-represented terms in each group is shown in \ref{supp:Figure_S6}~C-D.
+(\textbf{A}) Gene Ontology biological process terms over-represented among the strong DEGs of each group (columns; number of strong DEGs in parentheses). The four most significant terms of each group are shown, chosen from a curated list of non-redundant terms (see Materials and methods), with a dot in every group in which the term is over-represented. Dot size is the number of strong DEGs annotated with the term and colour is the $-\log_{10}$ of the $q$ value. The gene named next to a dot is the annotated strong DEG with the smallest FDR. The number of genes annotated with over-represented terms in each group is shown in \ref{supp:Figure_S6}~C-D.
 (\textbf{B}) KEGG pathways over-represented among the strong DEGs of each group (the four most significant pathways of each group); colour is the $-\log_{10}$ of the Benjamini--Hochberg adjusted $p$ value.
 (\textbf{C}) Enrichment of lipid ontology (LION) terms along the ranking of lipids by their response to phosphorus deficiency. Terms with a positive enrichment score accumulate under $-$P.
 }
@@ -306,16 +306,16 @@ Multiple transcription factors such as $\textit{zim25}$ (\textit{Zm00001eb278320
 \subsection*{Elevated triglycerides and reduced phosphoglycerolipids are driven by phosphorus starvation and leaf age.}
 
 Aggregate lipid class composition reveals the expected dominance of PC, MGDG, DGDG, and SQDG in membrane lipids, with phosphorus deficiency causing notable decreases in phosphoglycerolipids across all leaf stages and contrasting developmental trajectories for neutral lipids under $+$P versus $-$P conditions (\ref{supp:Figure_S8}).
-Lipid profiling shows typical changes associated with both leaf aging and phosphorus starvation: of the 132 lipids, 54 changed with leaf stage and 52 responded to phosphorus deficiency (\fdrls{}), 25 and 24 of them strongly (Fig~\ref{fig:Figure_3}C-D, \ref{table::leaf_lipids}, \ref{table::phosphorus_lipids}).
-A multidimensional scaling of lipid abundance separated the phosphorus treatments along dimension 2 (17\% of the variance; Pearson $r = 0.54$, $\textit{FDR} = 2.8 \times 10^{-4}$) and Leaf 1 from the older leaves along dimension 3 (12\%; $r = -0.73$, $\textit{FDR} = 7 \times 10^{-8}$; Fig~\ref{fig:Figure_3}C), while dimension 1 (34\%) followed the mass spectrometry run batch (\ref{supp:Figure_S9}).
-Older leaves accumulated diacylglyceryl glucuronides, five of the eight DGGA species, led by DGGA36:3 ($\log_2\text{FC}=1.06 \pm 0.13$ per leaf stage, $\text{FDR}=5.4 \times 10^{-8}$), and were depleted in LPC16:0 ($\log_2\text{FC}=-1.36 \pm 0.19$, $\text{FDR}=4.9 \times 10^{-7}$) (Fig~\ref{fig:Figure_3}D-E).
-\query{The submitted text named DGDG36:2 as depleted in older leaves. It has no leaf effect in the refitted model ($\log_2\text{FC}=0.42 \pm 0.52$, $\text{FDR}=0.51$), so the sentence now names the two lipids with the strongest leaf effects.}
-The leaf age also affected the phospholipids associated with phosphatidylethanolamine (PE) turnover, as evidenced by an increase in LPC18:3 ($\log_2\text{FC}=1.29 \pm 0.17$, $\text{FDR}=1.6 \times 10^{-7}$) and PC36:6 ($\log_2\text{FC}=0.75 \pm 0.10$, $\text{FDR}=1.1 \times 10^{-7}$), and a smaller decrease in PE32:1 ($\log_2\text{FC}=-0.42 \pm 0.09$, $\text{FDR}=1.7 \times 10^{-4}$) (Fig~\ref{fig:Figure_3}D).
+Lipid profiling shows typical changes associated with both leaf aging and phosphorus starvation: of the 132 lipids, 53 changed with leaf stage and 53 responded to phosphorus deficiency (\fdrls{}), 23 and 27 of them strongly (Fig~\ref{fig:Figure_3}C-D, \ref{table::leaf_lipids}, \ref{table::phosphorus_lipids}).
+A multidimensional scaling of lipid abundance separated the phosphorus treatments along dimension 2 (17\% of the variance; Pearson $r = 0.54$, $\textit{FDR} = 2.8 \times 10^{-4}$) and Leaf 1 from the older leaves along dimension 3 (12\%; $r = -0.73$, $\textit{FDR} = 7 \times 10^{-8}$; Fig~\ref{fig:Figure_3}C), while dimension 1 (34\%) followed the order in which the samples were injected into the mass spectrometer ($r = 0.98$; \ref{supp:Figure_S9}).
+Older leaves accumulated diacylglyceryl glucuronides, five of the eight DGGA species, led by DGGA36:3 ($\log_2\text{FC}=1.06 \pm 0.13$ per leaf stage, $\text{FDR}=4.6 \times 10^{-8}$), and were depleted in LPC16:0 ($\log_2\text{FC}=-1.05 \pm 0.16$, $\text{FDR}=3.3 \times 10^{-6}$) (Fig~\ref{fig:Figure_3}D-E).
+\query{The submitted text named DGDG36:2 as depleted in older leaves. It has no leaf effect in the refitted model ($\log_2\text{FC}=0.23 \pm 0.54$, $\text{FDR}=0.75$), so the sentence now names the two lipids with the strongest leaf effects.}
+The leaf age also affected the phospholipids associated with phosphatidylethanolamine (PE) turnover, as evidenced by an increase in LPC18:3 ($\log_2\text{FC}=1.29 \pm 0.17$, $\text{FDR}=1.9 \times 10^{-7}$) and PC36:6 ($\log_2\text{FC}=0.75 \pm 0.10$, $\text{FDR}=1.1 \times 10^{-7}$), and a smaller decrease in PE32:1 ($\log_2\text{FC}=-0.39 \pm 0.08$, $\text{FDR}=1.1 \times 10^{-4}$) (Fig~\ref{fig:Figure_3}D).
 Phosphorus starvation induces a well-characterized membrane lipid remodeling response, shifting from phosphoglycerolipids to sugar-based glycolipids.
-This process is illustrated by PC34:2, an abundant phospholipid that was reduced in the $-$P main effect ($\log_2\text{FC}=-0.89 \pm 0.23$, $\text{FDR}=2.6 \times 10^{-3}$) and further decreased in the Leaf $\times$ $-$P interaction ($\log_2\text{FC}=-0.52 \pm 0.13$ per leaf stage, $\text{FDR}=0.023$), resulting in a decrease in concentration throughout the developmental gradient that is exacerbated by the phosphorus starvation (Fig~\ref{fig:Figure_3}E).
-Two other lipids showed an interaction, in both cases positive: TG54:9 ($\log_2\text{FC}=1.18 \pm 0.27$ per leaf stage, $\text{FDR}=0.014$) and PE34:1 ($\log_2\text{FC}=0.84 \pm 0.23$, $\text{FDR}=0.034$) (Fig~\ref{fig:Figure_3}E, \ref{supp:Figure_S7}~C).
+This process is illustrated by PC34:2, an abundant phospholipid that was reduced in the $-$P main effect ($\log_2\text{FC}=-0.94 \pm 0.22$, $\text{FDR}=1.0 \times 10^{-3}$) and further decreased in the Leaf $\times$ $-$P interaction ($\log_2\text{FC}=-0.57 \pm 0.13$ per leaf stage, $\text{FDR}=7.2 \times 10^{-3}$), resulting in a decrease in concentration throughout the developmental gradient that is exacerbated by the phosphorus starvation (Fig~\ref{fig:Figure_3}E).
+Two other lipids showed an interaction, in both cases positive: TG54:9 ($\log_2\text{FC}=1.26 \pm 0.28$ per leaf stage, $\text{FDR}=7.2 \times 10^{-3}$) and TG54:8 ($\log_2\text{FC}=1.00 \pm 0.28$, $\text{FDR}=0.039$) (Fig~\ref{fig:Figure_3}E, \ref{supp:Figure_S7}~C).
 
-The reduction extended to other phosphorus-rich membrane lipids: 22 of the 50 phospholipid species decreased under $-$P (seven PC, four PE, four LPC, three PG, two LPE and two PI), among them PE34:4 ($\log_2\text{FC}=-1.48 \pm 0.42$, $\text{FDR}=6.1 \times 10^{-3}$), the lysophosphatidylethanolamine LPE18:2 ($\log_2\text{FC}=-2.35 \pm 0.41$, $\text{FDR}=3.5 \times 10^{-5}$) and the lysophosphatidylcholine LPC16:1 ($\log_2\text{FC}=-3.98 \pm 0.78$, $\text{FDR}=1.4 \times 10^{-4}$).
+The reduction extended to other phosphorus-rich membrane lipids: 20 of the 50 phospholipid species decreased under $-$P (seven PC, four PG, three PE, three LPC, two LPE and one PI), among them PE34:4 ($\log_2\text{FC}=-1.51 \pm 0.42$, $\text{FDR}=3.8 \times 10^{-3}$), the lysophosphatidylethanolamine LPE18:2 ($\log_2\text{FC}=-2.45 \pm 0.41$, $\text{FDR}=2.1 \times 10^{-5}$) and the lysophosphatidylcholine LPC16:1 ($\log_2\text{FC}=-3.97 \pm 0.78$, $\text{FDR}=1.4 \times 10^{-4}$).
 \begin{figure*}[!ht]
 \centering
 \includegraphics[width=\linewidth]{figs/Figure_5.png}
@@ -330,9 +330,9 @@ Error bars represent SEM.
 }
 \label{fig:Figure_5}
 \end{figure*}
-Concomitantly, phosphorus starvation leads to a storage response through the accumulation of triacylglycerols (TAGs): 11 of the 24 TAG species increased (\fdrls{}), among them TG50:3 ($\log_2\text{FC}=2.44 \pm 0.61$, $\text{FDR}=2.4 \times 10^{-3}$) and TG56:6 ($\log_2\text{FC}=5.79 \pm 1.76$, $\text{FDR}=9.5 \times 10^{-3}$) (Fig~\ref{fig:Figure_3}D).
-The sugar-based glycolipids increased in parallel: 16 of the 36 glycolipid species (seven DGDG, six DGGA, two SQDG and one MGDG), led by DGGA36:4 ($\log_2\text{FC}=2.32 \pm 0.36$, $\text{FDR}=7.8 \times 10^{-6}$; Fig~\ref{fig:Figure_3}E).
-LION lipid enrichment analysis of the 96 lipids that the ontology covers (it does not include the plant glycolipids) confirms these systemic changes, showing a strong enrichment of triacylglycerols ($\text{FDR}=1.2 \times 10^{-11}$, $\text{ES}=0.82$) and associated lipid storage terms, alongside a decrease in glycerophospholipids ($\text{FDR}=1.3 \times 10^{-9}$, $\text{ES}=-0.66$) and membrane components ($\text{FDR}=1.2 \times 10^{-11}$, $\text{ES}=-0.82$) (Fig~\ref{fig:Figure_4}C).
+Concomitantly, phosphorus starvation leads to a storage response through the accumulation of triacylglycerols (TAGs): 12 of the 24 TAG species increased (\fdrls{}), among them TG50:3 ($\log_2\text{FC}=2.45 \pm 0.61$, $\text{FDR}=1.8 \times 10^{-3}$) and TG56:6 ($\log_2\text{FC}=6.41 \pm 1.76$, $\text{FDR}=3.8 \times 10^{-3}$) (Fig~\ref{fig:Figure_3}D).
+The sugar-based glycolipids increased in parallel: 16 of the 36 glycolipid species (seven DGDG, six DGGA, two SQDG and one MGDG), among them DGGA36:4 ($\log_2\text{FC}=2.28 \pm 0.35$, $\text{FDR}=4.8 \times 10^{-6}$; Fig~\ref{fig:Figure_3}E).
+LION lipid enrichment analysis of the 96 lipids that the ontology covers (it does not include the plant glycolipids) confirms these systemic changes, showing a strong enrichment of triacylglycerols ($\text{FDR}=3.5 \times 10^{-12}$, $\text{ES}=0.83$) and associated lipid storage terms, alongside a decrease in glycerophospholipids ($\text{FDR}=2.4 \times 10^{-10}$, $\text{ES}=-0.69$) and membrane components ($\text{FDR}=3.5 \times 10^{-12}$, $\text{ES}=-0.83$) (Fig~\ref{fig:Figure_4}C).
 \query{The 72 membrane component lipids and the 24 triacylglycerols are the two halves of the 96 tested lipids, so these two terms are one test seen from both sides. The enrichment was computed here from the public LION tables, because the output file of the lab's LION/web run was not found; on the lab's own input the local computation reproduces the submitted result.}
 % Add  KEGGenrichemnt stats galactolipid biosynthetic process
 \subsection*{Phosphorus starvation promotes senescence-associated  transcription and the shutdown of light-dependent photosynthesis reaction genes}
@@ -341,17 +341,17 @@ To understand the interplay between leaf development and nutrient stress, we fir
 We observed significant, opposing correlations between leaf stage and the expression of key biological processes (Fig~\ref{fig:Figure_5}A).
 Chlorophyll Synthesis shows a significant negative correlation with age
 ($r = -0.76$, $p = 4.8\times 10^{-9}$), while Chlorophyll Degradation shows a positive correlation ($r = 0.48$, $p = 1.2\times 10^{-3}$).
-Photosynthesis shows a significant negative correlation ($r = -0.74$, $p = 2.1\times 10^{-8}$), and Leaf Senescence shows a significant positive correlation ($r = 0.74$, $p = 1.7\times 10^{-8}$). 
+Photosynthesis shows a significant negative correlation ($r = -0.75$, $p = 9.5\times 10^{-9}$), and Leaf Senescence shows a significant positive correlation ($r = 0.77$, $p = 2.7\times 10^{-9}$). 
 For the chlorophyll index, downregulation with leaf age was driven by consistent decreases in \textit{chlh1} (\textit{Zm00001eb433610}, Mg chelatase subunit H 1), \textit{gtr3} (\textit{Zm00001eb044210}, glutamyl-tRNA reductase), and \textit{urod} (\textit{Zm00001eb358510}, uroporphyrinogen decarboxylase), while the degradation enzyme \textit{pph} (\textit{Zm00001eb231810}, pheophytinase) showed the opposite pattern (changes of $-0.66$, $-0.51$, $-0.63$ and $+0.63$ $\log_2$ units per leaf stage, respectively; \fdrls{} for each).
 For the photosynthesis and senescence indices, the trajectories were exemplified by declining expression of \textit{pep1} (\textit{Zm00001eb383680}, phosphoenolpyruvate carboxylase) and \textit{ssu1} (\textit{Zm00001eb197410}, RuBisCO small subunit) concurrent with upregulation of \textit{salt1} (\textit{Zm00001eb407630}) and \textit{mir3} (\textit{Zm00001eb068400}) (Fig~\ref{fig:Figure_5} B).
 Notably, the STAY-GREEN homologs \textit{sgrl1} (\textit{Zm00001eb076680}) and \textit{nye2} (\textit{Zm00001eb103480}) exhibited opposing expression patterns despite similar functional annotations, suggesting divergent roles in senescence regulation (Fig~\ref{fig:Figure_5} B).
 Phosphorus deficiency significantly amplified these developmental programs: 3,760 genes showed a significant leaf stage $\times$ phosphorus interaction (\fdrls{}), and for 786 of them the response to low phosphorus changed by more than 0.5 $\log_2$ units per leaf stage (486 with a positive and 300 with a negative interaction; Fig~\ref{fig:Figure_5} C, E).
-Under $-$P conditions, the divergence between anabolic and catabolic processes intensified with leaf age: the chlorophyll degradation ($p = 7.2 \times 10^{-3}$), chlorophyll synthesis ($p = 0.024$), photosynthesis ($p = 3.7 \times 10^{-5}$) and senescence indices ($p = 2.4 \times 10^{-3}$) all showed significant interactions between developmental stage and nutrient status (Fig~\ref{fig:Figure_5}D; linear mixed models with plant as a random effect).
+Under $-$P conditions, the divergence between anabolic and catabolic processes intensified with leaf age: the chlorophyll degradation ($p = 7.2 \times 10^{-3}$), chlorophyll synthesis ($p = 0.024$), photosynthesis ($p = 4.5 \times 10^{-5}$) and senescence indices ($p = 3.7 \times 10^{-3}$) all showed significant interactions between developmental stage and nutrient status (Fig~\ref{fig:Figure_5}D; linear mixed models with plant as a random effect).
 Across the 24,249 expressed genes, the interaction of a gene was proportional to its response to low phosphorus: the response grew by $0.31 \pm 0.10$ of its mid-canopy size with each leaf stage, which makes it nearly three times larger (in $\log_2$ units) in the oldest sampled leaf than in the collar leaf, and this relation accounted for 75\% of the interaction signal (\ref{supp:Figure_S10}~C; estimate $\pm$ jackknife standard error over plants, see Materials and methods).
 The effect of leaf stage on a gene added little once its response to phosphorus was taken into account ($4 \pm 7$\% of the signal; \ref{supp:Figure_S10}~B).
 On a scale of leaf age built from the genes that change with leaf stage in $+$P plants, $-$P leaves were not significantly older than $+$P leaves of the same position ($+0.20 \pm 0.15$ leaf stages at mid-canopy, $p = 0.21$; \ref{supp:Figure_S10}~A).
 The interaction is therefore mainly an amplification of the starvation response in older leaves, and not a uniform advance of leaf age.
-The photosynthesis and senescence gene sets departed from this genome-wide relation: the genes of the photosynthesis index fell by 0.20 $\log_2$ units per leaf stage in $+$P plants and by 0.49 in $-$P plants, and the senescence hub genes rose by 0.30 and 0.69, respectively.
+The photosynthesis and senescence gene sets departed from this genome-wide relation: the genes of the photosynthesis index fell by 0.20 $\log_2$ units per leaf stage in $+$P plants and by 0.49 in $-$P plants, and the senescence hub genes rose by 0.31 and 0.63, respectively.
 \query{New in draft v6 (approved by Rub\'en on 11 December 2026): the amplification analysis in this paragraph and the P1BS promoter analysis here and in the previous Results section, with \ref{supp:Figure_S10}, \ref{supp:Figure_S11} and two Methods subsections. Details are in the report ``Follow-up analyses: amplification or faster ageing, and PHR1 binding sites'' and in the project folder followup\_analyses. Two sentences on accelerated senescence (the last sentence of this section and one in the Discussion) were narrowed to the gene sets for which the acceleration holds.}
 Genes with negative interaction terms, including \textit{tat, Tat pathway signal sequence family protein} (\textit{Zm00001eb359280}), \textit{fbpase, fructose-1,6-bisphosphatase} (\textit{Zm00001eb389720}) and \textit{cab, chlorophyll a-b binding protein} (\textit{Zm00001eb207130}; Fig~\ref{fig:Figure_5} C), showed larger negative P-starvation responses in older leaves, while those with positive interactions such as \textit{pk, pyruvate kinase} (\textit{Zm00001eb157810}) and \textit{mrpa3, multidrug resistance protein} (\textit{Zm00001eb376160}), which is involved in anthocyanin transport into the vacuole \citep{goodman2004},  displayed amplified positive responses in older leaves (Fig~\ref{fig:Figure_5} F).
 The promoters of the 486 genes with a positive interaction were enriched in P1BS (24.3\% against 17.8\% of the other expressed genes; odds ratio 1.52, 1.23 to 1.87, $\textit{FDR} = 3.6 \times 10^{-4}$), whereas those of the 300 genes with a negative interaction were not (19.3\%; odds ratio 1.10, $\textit{FDR} = 0.71$; \ref{supp:Figure_S11}~B).
@@ -381,12 +381,12 @@ Taken as a set, the 524 genes strongly induced by low phosphorus responded in \i
 The data therefore rule out a general loss of the starvation response in \invfour plants, and are compatible with a response between about half as strong as and equal to that of CTRL plants.
 
 The dependence of the response on leaf age was present in each line (\ref{table::genotype_by_P}~D).
-The mean induction of the 524 strongly induced genes rose with leaf age in CTRL plants ($0.44 \pm 0.11$ standard deviations per leaf stage, $p = 5.2 \times 10^{-4}$) and in \invfour plants ($0.33 \pm 0.10$, $p = 0.0019$), with no difference between them ($p = 0.49$), and an index of membrane lipid remodelling behaved in the same way ($0.72 \pm 0.14$ and $0.49 \pm 0.14$; difference $p = 0.24$).
+The mean induction of the 524 strongly induced genes rose with leaf age in CTRL plants ($0.44 \pm 0.11$ standard deviations per leaf stage, $p = 5.2 \times 10^{-4}$) and in \invfour plants ($0.33 \pm 0.10$, $p = 0.0019$), with no difference between them ($p = 0.49$), and an index of membrane lipid remodelling behaved in the same way ($0.74 \pm 0.14$ and $0.39 \pm 0.14$; difference $p = 0.081$).
 When the expression model was fitted to each line alone, 93\% of the 1,206 genes with a leaf stage $\times$ phosphorus interaction in CTRL plants had an interaction of the same sign in \invfour plants, and 95\% of the 606 genes found in \invfour plants had the same sign in CTRL plants.
 No gene showed an interaction of leaf stage, phosphorus and genotype (smallest $\textit{FDR} = 0.33$).
-The share of triacylglycerols was the one measure in which the lines differed: it rose with leaf age under low phosphorus in CTRL plants ($1.69 \pm 0.38$ $\log_2$ units per leaf stage) and not in \invfour plants ($0.19 \pm 0.38$; difference $p = 0.0095$, not corrected for the four indices tested).
+The share of triacylglycerols was the one measure in which the lines differed: it rose with leaf age under low phosphorus in CTRL plants ($1.71 \pm 0.38$ $\log_2$ units per leaf stage) and not in \invfour plants ($0.28 \pm 0.39$; difference $p = 0.012$, not corrected for the four indices tested).
 This difference depends on two $+$P plants per line and needs confirmation.
-\query{The triacylglycerol difference is new and fragile: 21 of 24 triacylglycerol species point the same way and none passes \fdrls{}; without plant 4113 (CTRL, $+$P) the difference has $p = 0.14$, without plant 4125 (\invfour, $+$P) $p = 0.07$. The last two sentences can be dropped if you prefer not to report it. DGDG36:2 passes \fdrls{} for the three-way term but has zeros in 3 of 43 samples and is not interpretable.}
+\query{The triacylglycerol difference is new and fragile: all 24 triacylglycerol species point the same way and none passes \fdrls{}; without plant 4113 (CTRL, $+$P) the difference has $p = 0.15$, without plant 4125 (\invfour, $+$P) $p = 0.09$. The last two sentences can be dropped if you prefer not to report it. With the injection order in the model no single lipid passes \fdrls{} for the three-way term (smallest \textit{FDR} 0.15).}
 
 Independent of phosphorus, \invfour plants flowered earlier (anthesis: $-1.31 \pm 0.26$~days, FDR $= 2.5 \times 10^{-5}$; silking: $-0.93 \pm 0.23$~days, FDR $= 6.0 \times 10^{-4}$) and grew taller ($6.41 \pm 1.05$~cm, FDR $= 5.0 \times 10^{-7}$; \ref{supp:Figure_S2}), and differed in 14 of the 48 mineral responses (\ref{supp:Figure_S5} shows five of the eight minerals).
 \query{The submitted text said nine additive differences. The lab's 48-test family of \invfour vs CTRL contrasts gives 14 at \fdrls{}, with the lab's mineral table and with the corrected one (10 of them are in the panels of \ref{supp:Figure_S5}).}
@@ -427,7 +427,7 @@ These patterns validate the canonical phosphorus starvation response documented 
 We detected 786 strong DEGs with a significant and strong interaction between leaf stage and phosphorus treatment Fig~\ref{fig:Figure_4}A-B, meaning that their phosphorus responses increased or decreased linearly with leaf position.
 Our statistical modelling was designed to detect two functionally distinct trajectories.
 Genes with negative interaction terms (300), including light harvesting proteins \textit{cab}, \textit{lhcb10}, \textit{psad1}, and \textit{ndho1}, showed increased negative responses to phosphorus starvation in older leaves, corresponding to selective shutdown of the thylakoid light-capture machinery.
-Gene Ontology enrichment for this set highlighted the light reactions of photosynthesis and the responses to red, far-red and blue light, and KEGG analysis identified both Photosynthesis -- antenna proteins (zma00196) and Carbon fixation by Calvin cycle (zma00710) as strongly enriched in the Leaf:$-$P downregulated cluster, whereas neither pathway was over-represented among the genes repressed in the $-$P main effect cluster (Fig~\ref{fig:Figure_4}A-B).
+Gene Ontology enrichment for this set highlighted light harvesting in photosystem I ($q = 5.4 \times 10^{-10}$), and KEGG analysis identified both Photosynthesis -- antenna proteins (zma00196) and Carbon fixation by Calvin cycle (zma00710) as strongly enriched in the Leaf:$-$P downregulated cluster, whereas neither pathway was over-represented among the genes repressed in the $-$P main effect cluster (Fig~\ref{fig:Figure_4}A-B).
 Both light harvesting and carbon-fixation capacity are therefore progressively shut down in older leaves under phosphorus limitation, pointing to a coordinated decommissioning of the photosynthetic machinery rather than a split between components that are uniformly regulated across leaf stages and components whose regulation is amplified with leaf age.
 
 Genes with positive interaction terms (Fig~\ref{fig:Figure_4}A-B) i.e. with increased slope of $log_2{\text{FC}}>0.5$ per leaf stage under phosphorus limitation, showed amplified phosphorus-starvation responses in older leaves, corresponding to enhanced senescence and nutrient remobilization signatures.
@@ -451,9 +451,9 @@ The effects of the introgression on flowering time and plant height did not depe
 \subsection*{PC34:2 depletion increases with leaf age and correlates with flowering delay and the downregulation of flowering transcription factors}
 
 Lipidomic analysis confirmed the classical membrane remodeling response to phosphorus starvation.
-Phospholipid classes showed widespread depletion: phosphatidylcholines PC34:2, PC32:2, PC34:3, and PC38:6; phosphatidylethanolamines PE34:4, PE34:3, and PE32:1; lysophosphatidylethanolamines LPE18:2 and LPE18:3; lysophosphatidylcholines LPC16:1, LPC18:3, and LPC18:2; phosphatidylglycerols PG32:0, PG34:2 and PG34:4; and phosphatidylinositols PI34:2 and PI34:3.
+Phospholipid classes showed widespread depletion: phosphatidylcholines PC34:2, PC32:2, PC34:3, and PC38:6; phosphatidylethanolamines PE34:4, PE34:3, and PE32:1; lysophosphatidylethanolamines LPE18:2 and LPE18:3; lysophosphatidylcholines LPC16:1, LPC18:3, and LPC18:2; phosphatidylglycerols PG32:0, PG34:2 and PG34:4; and the phosphatidylinositol PI34:3.
 Triacylglycerols accumulated under phosphorus stress, with TAG species TG50:3, TG52:6, TG54:9, TG56:6, TG50:2, and TG52:3 showing increased abundance (Fig~\ref{fig:Figure_3}D).
-TG56:6 had the largest estimated increase, with a wide margin of error ($\log_2\text{FC}=5.79 \pm 1.76$).
+TG56:6 had the largest estimated increase, with a wide margin of error ($\log_2\text{FC}=6.41 \pm 1.76$).
 Galactolipid accumulation was evidenced by DGGA36:4, a phosphorus-free membrane component (Fig~\ref{fig:Figure_3}E).
 LION lipid enrichment analysis confirmed these systemic changes: triacylglycerols showed strong enrichment, while glycerophospholipids and membrane components were significantly depleted (Fig~\ref{fig:Figure_4}C).  
 
@@ -511,7 +511,7 @@ Beyond lipid remodeling, PLD$\zeta$2 has been linked to autophagy and vacuolar a
 These findings indicate that, in our samples, phosphorus-dependent TAG accumulation is primarily driven by enhanced PAH1-mediated flux from phospholipids to diacylglycerol rather than by PDAT expression.
 This substrate-driven mechanism supports transient storage of fatty acids released from phospholipid catabolism, either for transport to younger tissues or for energy production via $\beta$-oxidation \citep{wang2020a}.
 The age-dependent amplification of TAG accumulation in our dataset is compatible with this interpretation and suggests that substrate-driven lipid salvage operates in senescing tissues during the vegetative phase.
-\query{The rise of the triacylglycerol share with leaf age under low phosphorus was seen in CTRL plants and not in \invfour plants (\ref{table::genotype_by_P}~D; $p = 0.0095$, uncorrected, dependent on two $+$P plants per line). Consider a qualifying sentence here if that result stays in the paper.}
+\query{The rise of the triacylglycerol share with leaf age under low phosphorus was seen in CTRL plants and not in \invfour plants (\ref{table::genotype_by_P}~D; $p = 0.012$, uncorrected, dependent on two $+$P plants per line). Consider a qualifying sentence here if that result stays in the paper.}
 
 \subsection{Leaf senescence transcription accelerates under phosphorus limitation}
 
@@ -544,7 +544,7 @@ The AP2-EREBP and MYB families also contribute to this stress-integrated network
 Our analysis suggests that phosphorus limitation may accelerate natural senescence programs specifically in older leaves through transcriptional cascades that integrate developmental timing with nutrient availability.
 
 The observed top-bottom gradient of responses suggests that phosphorus deficiency builds on, rather than replaces, natural senescence programs.
-On a transcriptome-wide scale of leaf age, $-$P leaves were not significantly older than $+$P leaves of the same position (\ref{supp:Figure_S10}~A); the acceleration was specific to gene sets, with photosynthesis genes declining and senescence hub genes rising more than twice as fast with leaf stage under phosphorus limitation. 
+On a transcriptome-wide scale of leaf age, $-$P leaves were not significantly older than $+$P leaves of the same position (\ref{supp:Figure_S10}~A); the acceleration was specific to gene sets, with photosynthesis genes declining and senescence hub genes rising at least twice as fast with leaf stage under phosphorus limitation. 
 Senescence-associated gene expression increases with age, phospholipids deplete, triacylglycerols accumulate, and photosynthesis declines.
 All of these responses under phosphorus stress are amplified and propagated basipetally (downwards) along the plant axis during the vegetative phase. 
 At the extreme bottom, this culminates in the senescence and sacrifice of lower-canopy leaves to remobilize nutrients, thereby sustaining younger, photosynthetically active tissues and developing reproductive structures \citep{wei2025}.
@@ -579,7 +579,7 @@ In older $-$P leaves, the transcriptional program for sulfolipid biosynthesis (\
 Our multi-omics analysis reveals that the maize phosphorus starvation response is influenced by the leaf developmental stage during the vegetative phase, with older leaves positioned below the collar exhibiting enhanced stress responses characteristic of developmental senescence, which integrate nutrient limitation with natural developmental progression.
 The bifurcation of molecular responses into light harvesting shutdown and senescence acceleration shows coordinated regulation of functionally distinct pathways.
 Lipidomic patterns parallel transcriptomic responses, with age-dependent amplification of phospholipid degradation, galactolipid accumulation, and triacylglycerol synthesis.
-\query{At the level of single lipids, three show a leaf $\times$ $-$P interaction (PC34:2, TG54:9 and PE34:1) and no glycolipid does; the class-level trends are in \ref{supp:Figure_S8}~B. Consider narrowing this sentence.}
+\query{At the level of single lipids, three show a leaf $\times$ $-$P interaction (PC34:2, TG54:9 and TG54:8) and no glycolipid does; the class-level trends are in \ref{supp:Figure_S8}~B. Consider narrowing this sentence.}
 The divergence of lysophosphatidylethanolamine patterns from 16:3 plant models highlights the importance of lipid metabolism architecture differences between 16:3 and 18:3 plant species.
 Because the response is scaled by leaf age, the leaf that is sampled and its developmental stage need to be matched when phosphorus starvation responses are compared between genotypes, treatments or studies.
 
@@ -737,9 +737,9 @@ With this coding $\beta_3$ is the effect of low phosphorus averaged over the two
 The term $u_r$ is a random effect of plant, which accounts for the correlation between the four leaves of the same plant; it was fitted through the consensus within-plant correlation estimated with \texttt{duplicateCorrelation} \citep{smyth2005}, which was 0.15 for gene expression and 0.06 for lipid abundance.
 The residual variance $\phi_{ijrs}\sigma^2$ incorporates the precision weights from \textit{voom}.
 Variances were moderated across genes with the robust empirical Bayes procedure of \texttt{eBayes} \citep{phipson2016}.
-Lipid models additionally included the mass spectrometry run batch as a technical covariate.
-The samples were run in random order in a single overnight sequence, during which the signal shifted in one step; the samples measured before and after the shift (21 and 22 samples) form the two levels of the run batch, which accounts for 80\% of the variance of the first MDS dimension of the lipid abundances (\ref{supp:Figure_S9}).
-\query{The lipid models are now fitted as the expression models (43 samples, 12 plants, plant as the blocking factor, effects averaged over the other factors, robust empirical Bayes). Two points for the lab. (1) The injection order file was not found. The run batch is the two-group split that Fausto listed in May 2024 (Slack, \#ncsu\_lipids), when Allison confirmed from the raw file time stamps that the run order was random and that the shift in signal fell at midnight. With the acquisition order the covariate of the submitted analysis can be restored (it explained 93\% of dimension 1 in the lab's report). (2) The lipid sample of leaf 1 of plant 3059 is included; its RNA library was a mixture of two samples. Without it the counts are 55 (leaf), 50 ($-$P) and 8 (leaf $\times$ $-$P) lipids, against 54, 52 and 3 with it. If the tissue tube itself was mixed, it should be dropped.}
+Lipid models additionally included the mass spectrometry injection order as a numeric technical covariate.
+The samples were injected in random order in a single overnight sequence of 53 injections that included pooled samples and blanks, during which the signal drifted; the injection order of the 43 samples (positions 3 to 53) is correlated with the first MDS dimension of the lipid abundances ($r = 0.98$; \ref{supp:Figure_S9}).
+\query{The lipid models are now fitted as the expression models (43 samples, 12 plants, plant as the blocking factor, effects averaged over the other factors, robust empirical Bayes). Since draft v15 the covariate is the injection order of Fausto's file PSU-PHO22\_ms\_order.csv, as in the submitted analysis, in place of the two-level run batch of earlier drafts. The lipid sample of leaf 1 of plant 3059 is included; its RNA library was a mixture of two samples. Without it the counts are 55 (leaf), 53 ($-$P) and 3 (leaf $\times$ $-$P) lipids, with the same three interaction lipids, against 53, 53 and 3 with it. If the tissue tube itself was mixed, it should be dropped.}
 
 We adjusted p-values for multiple testing as false discovery rates (FDR).
 For phosphorus treatment and \invfour genotype main effects, genes or lipids with FDR $< 0.05$ and $|\log_2(\text{FC})| > 1.5$ were classified as strong DEGs or strong DALs.
@@ -761,8 +761,8 @@ The sets were the genes strongly induced or strongly repressed by low phosphorus
 To ask whether the leaf stage $\times$ phosphorus interaction was present in each line, we added the term leaf stage $\times$ phosphorus $\times$ genotype to the model, and we fitted the model without the genotype terms to the libraries of each line separately (20 libraries from six CTRL plants and 22 from seven \invfour plants).
 Genes with an interaction at \fdrls{} in one line were compared with their estimates in the other line, which come from different plants.
 For transcripts we used as an index the mean, over the 524 genes strongly induced by low phosphorus, of the expression values standardized for each gene across libraries.
-For lipids we used the mean standardized abundance of the 28 lipids that increased under low phosphorus minus that of the 24 lipids that decreased, the $\log_2$ ratio of the summed glycolipids (MGDG, DGDG, SQDG, DGGA) to the summed phospholipids (PC, PE, PG, PI, LPC, LPE), and the $\log_2$ share of triacylglycerols in the total ion signal.
-Each index was analysed in a linear mixed model with leaf stage, phosphorus treatment, genotype and all their interactions, field row and, for lipids, run batch as fixed effects and plant as a random intercept.
+For lipids we used the mean standardized abundance of the 29 lipids that increased under low phosphorus minus that of the 24 lipids that decreased, the $\log_2$ ratio of the summed glycolipids (MGDG, DGDG, SQDG, DGGA) to the summed phospholipids (PC, PE, PG, PI, LPC, LPE), and the $\log_2$ share of triacylglycerols in the total ion signal.
+Each index was analysed in a linear mixed model with leaf stage, phosphorus treatment, genotype and all their interactions, field row and, for lipids, injection order as fixed effects and plant as a random intercept.
 
 R scripts and expression data are available at the \href{https://github.com/sawers-rellan-labs/inv4m}{inv4m GitHub repository}.
 \query{The scripts and result tables of the reanalysis model are in the project files (folder inv4m\_reanalysis, tables in tables/final\_lab\_counts) and are not yet in the repository.}
@@ -774,11 +774,8 @@ We started with the B73 NAM v5 gene ontology annotation from \citep{fattel2024} 
 Then, we conducted gene over-representation analysis of biological process terms with 10 to 500 annotated genes using the function \textit{compareCluster}, with the 24,011 expressed genes placed on chromosomes as the universe/background.
 This function calculates the hypergeometric test for overrepresented ontology terms in the specified gene set; a term was considered over-represented in a set at $p < 0.05$ and a false discovery rate ($q$ value, \citep{storey2003}) below 0.2, and $q$ values are reported.
 In total, 625 associations between a term and a gene set met these criteria (none for the genes repressed by $-$P), 343 of them with $q < 0.05$.
-For illustration, we reduced the over-represented terms to a non-redundant list in two steps.
-First, we kept the terms that remained significant ($p < 0.01$) in at least one gene set when the genes of significant, more specific terms were removed from their ancestor terms (\textit{elim} algorithm, \citep{alexa2006}).
-Second, going down this list from the most significant term, we dropped any term with a semantic similarity above 0.7 \citep{wang2007go} to a term already kept, calculated with \textit{GOSemSim} \citep{yu2010gosemsim}.
-Fig~\ref{fig:Figure_4}A shows the four most significant terms of this list for each gene set.
-\query{This rule replaces the manual selection of the submitted version (``1700 significant associations, an \textit{ad hoc} subset''), because the lab's file of selected terms was not found. Two points to check. (1) The GO test in the lab notebook has no multiple testing adjustment (pAdjustMethod = "none"), and the submitted Fig 4A showed unadjusted $p$ values under the label FDR; the panel now shows $q$ values. Nine of the 43 dots have $q$ between 0.05 and 0.2. (2) If the lab's list is found, the panel can be redrawn with it.}
+For illustration, we restricted the over-represented terms to a curated list of 35 non-redundant terms; Fig~\ref{fig:Figure_4}A shows, for each gene set, the four most significant of these terms that include a named strong DEG.
+\query{Since draft v15 the terms come from Fausto's curated list (slim\_to\_plot.csv, 35 terms), which replaces the computed list of earlier drafts (\textit{elim} algorithm and semantic similarity); the panel shows 15 of them. Two points to check. (1) The GO test in the lab notebook has no multiple testing adjustment (pAdjustMethod = "none"), and the submitted Fig 4A showed unadjusted $p$ values under the label FDR; the panel now shows $q$ values. Eight of the 31 dots have $q$ between 0.05 and 0.2. (2) The Methods should say how the 35 terms were chosen, and the list could be given in the supplement.}
 Similarly, we tested for KEGG pathway overrepresentation using the \textit{enrichKEGG} function from \textit{compareCluster}, which performs the same test on the NCBI RefSeq annotation of the B73 NAM assembly, with all maize genes annotated in KEGG pathways as the background (9,795 genes; KEGG tables retrieved on 10 December 2026) and Benjamini--Hochberg adjusted $p < 0.05$ as the criterion (46 associations).
 Both types of overrepresentation analysis were plotted with the package \textit{DOSE} \citep{yu2015}.
 
@@ -793,9 +790,9 @@ $p$ values were adjusted with the Benjamini--Hochberg method over the 48 terms t
 To visualize developmental and stress-induced changes in major biological processes, we calculated transcriptomic indices for four gene sets.
 The Chlorophyll Synthesis set was compiled from CornCyc pathway annotations.
 The Chlorophyll Degradation set was manually curated from the same CornCyc reactions, supplemented with six additional genes drawn from KEGG and \citep{wei2025} that mediate canonical chlorophyll catabolism in maize but were missing from the CornCyc reaction set.
-The Photosynthesis and Leaf Senescence sets were taken from \citep{ojedarivera2026}, who curated panicoid grass orthologs of canonical photosynthesis and senescence regulators: the maize genes of their photosynthesis index (166 genes, 161 of them expressed here) and the maize members of the 40 orthogroups most central to their leaf senescence co-expression module (66 genes, 49 expressed).
+The Photosynthesis and Leaf Senescence sets were taken from \citep{ojedarivera2026}, who curated panicoid grass orthologs of canonical photosynthesis and senescence regulators: the maize genes of their photosynthesis index (172 genes, 165 of them expressed here) and their maize leaf senescence hub genes (63 genes, 56 expressed).
 Of the 41 genes of the Chlorophyll Synthesis set and the 13 genes of the Chlorophyll Degradation set, 32 and 12 were expressed.
-\query{The lab's own gene lists from the atlas (172 photosynthesis genes and 63 senescence hub genes, received before publication) were not found; the sets above were rebuilt from the published repository of the atlas. The chlorophyll sets use the October 2026 release of CornCyc.}
+\query{Since draft v15 these are the lab's own gene lists from the atlas (172 photosynthesis genes and 63 senescence hub genes, received from its authors before publication), in place of the sets rebuilt from the published repository (166 and 66 genes). Please check how to cite them if the published atlas does not contain the same lists. The chlorophyll sets use the October 2026 release of CornCyc.}
 
 For each gene set, we calculated the mean $\log_{2}(\text{CPM})$ across all genes in the set for each library.
 Index values were then normalized to the range of the index across the 42 libraries using the formula:
@@ -956,7 +953,7 @@ Each point is a gene at its position on chromosomes 1 to 10; the $y$-axis repres
 (\textbf{B}) \textbf{Manhattan plot of the $\invfour$ $\mathbf{\times} -\mathbf{P}$ interaction}.
 No gene passes $\textit{FDR} < 0.05$. The closest, at $\textit{FDR} = 0.053$, are \textit{aldh2} (\textit{aldehyde dehydrogenase 2}, labelled), located on chromosome 4 in the introgression that flanks the $\invfour$ inversion, and \textit{Zm00001eb194380}, inside the inversion.
 (\textbf{C}) \textbf{Volcano plot for differentially abundant lipids (DALs) under Leaf $\mathbf{\times} -\mathbf{P}$ interaction}.
-Three lipids pass $\textit{FDR} < 0.05$: TG54:9 and PE34:1 (positive interaction) and PC34:2 (negative interaction).
+Three lipids pass $\textit{FDR} < 0.05$: TG54:9 and TG54:8 (positive interaction) and PC34:2 (negative interaction).
 }
 \label{supp:Figure_S7}
 \end{figure*}
@@ -984,12 +981,12 @@ Error bars indicate standard error of the mean.
 \centering
 \includegraphics[width=\linewidth]{figs/Figure_S9.png}
 \caption{
-\textbf{The mass spectrometry run batch explains the main axis of lipid profile variation.}
+\textbf{The mass spectrometry injection order explains the main axis of lipid profile variation.}
 \textbf{(A)} Multidimensional scaling (MDS) of lipid profiles, calculated from the peak areas.
-Dimension 1 (31\% of the variance) separates the samples measured in the first and in the second half of the overnight run (run batches A and B; $R^2 = 0.77$).
-Treatment groups (-P, +P) are distinguished by shape and run batch by colour.
-The run batch was used as a covariate in the \textit{limma} linear model of lipid variation; see Methods.
-\textbf{(B)} MDS of the lipid abundances scaled to the total ion signal, as used in the models: projections on dimensions 2 and 3, colored by experimental factors (phosphorus treatment, run batch, collection time, collector, genotype and leaf stage). Dimension 1 of this scaling (34\% of the variance, not shown) also follows the run batch ($R^2 = 0.80$).
+Dimension 1 (31\% of the variance) follows the order in which the samples were injected during the overnight run ($r = 0.96$).
+Treatment groups (-P, +P) are distinguished by shape and injection order by colour.
+The injection order was used as a covariate in the \textit{limma} linear model of lipid variation; see Methods.
+\textbf{(B)} MDS of the lipid abundances scaled to the total ion signal, as used in the models: projections on dimensions 2 and 3, colored by experimental factors (phosphorus treatment, injection order, collection time, collector, genotype and leaf stage). Dimension 1 of this scaling (34\% of the variance, not shown) also follows the injection order ($r = 0.98$).
 Dimension 2 separates the phosphorus treatments and dimension 3 separates Leaf 1 from the older leaves.
 }
 \label{supp:Figure_S9}
@@ -1383,7 +1380,7 @@ Zm00001eb048730 & spx2 & SPX domain-containing membrane protein2 & 1.47 & 1.08\\
 \centering
 \renewcommand{\arraystretch}{1.05}
 \footnotesize
-\caption{Strong DALs for the leaf main effect ($\log_2$ fold change per leaf stage; \textit{limma} model with run batch, plant as the blocking factor and effects averaged over the other factors).}
+\caption{Strong DALs for the leaf main effect ($\log_2$ fold change per leaf stage; \textit{limma} model with the injection order as covariate, plant as the blocking factor and effects averaged over the other factors).}
 \label{table::leaf_lipids}
 \begin{tabular}{cccc}
 \hline
@@ -1393,32 +1390,30 @@ Zm00001eb048730 & spx2 & SPX domain-containing membrane protein2 & 1.47 & 1.08\\
 \hline
 DGGA36:3 & glycolipid & 7.3 & $1.06 \pm 0.13$\\
 PC36:6 & phospholipid & 7.0 & $0.75 \pm 0.10$\\
-LPC18:3 & phospholipid & 6.8 & $1.29 \pm 0.17$\\
-TG54:9 & neutral & 6.8 & $1.02 \pm 0.13$\\
-LPE18:3 & phospholipid & 4.4 & $0.96 \pm 0.17$\\
-DGGA42:1 & glycolipid & 4.1 & $0.88 \pm 0.17$\\
-PC34:6 & phospholipid & 4.1 & $0.74 \pm 0.14$\\
-TG52:6 & neutral & 4.1 & $0.87 \pm 0.17$\\
-DGGA36:5 & glycolipid & 3.8 & $0.52 \pm 0.10$\\
-DGDG34:4 & glycolipid & 3.6 & $0.56 \pm 0.12$\\
-DG28:0 & neutral & 3.4 & $0.80 \pm 0.17$\\
-PE36:6 & phospholipid & 3.0 & $0.81 \pm 0.19$\\
-TG56:5 & neutral & 2.9 & $0.76 \pm 0.19$\\
-DG38:4 & neutral & 2.7 & $0.74 \pm 0.19$\\
-DGGA36:6 & glycolipid & 2.7 & $0.68 \pm 0.18$\\
-SQDG34:4 & glycolipid & 2.7 & $0.91 \pm 0.24$\\
-DG40:4 & neutral & 2.5 & $0.71 \pm 0.19$\\
-DGGA38:3 & glycolipid & 1.5 & $0.98 \pm 0.36$\\
+TG54:9 & neutral & 6.9 & $1.02 \pm 0.13$\\
+LPC18:3 & phospholipid & 6.7 & $1.29 \pm 0.17$\\
+LPE18:3 & phospholipid & 4.8 & $0.98 \pm 0.17$\\
+PC34:6 & phospholipid & 4.4 & $0.75 \pm 0.14$\\
+DGGA42:1 & glycolipid & 4.3 & $0.89 \pm 0.17$\\
+TG52:6 & neutral & 4.2 & $0.88 \pm 0.17$\\
+DGGA36:5 & glycolipid & 3.9 & $0.52 \pm 0.10$\\
+PE36:6 & phospholipid & 3.8 & $0.80 \pm 0.16$\\
+DGDG34:4 & glycolipid & 3.7 & $0.57 \pm 0.12$\\
+DGGA36:6 & glycolipid & 3.3 & $0.82 \pm 0.19$\\
+DG28:0 & neutral & 3.3 & $0.76 \pm 0.17$\\
+TG56:5 & neutral & 3.1 & $0.77 \pm 0.18$\\
+DG38:4 & neutral & 3.1 & $0.74 \pm 0.18$\\
+SQDG34:4 & glycolipid & 2.7 & $0.94 \pm 0.24$\\
+LPC18:2 & phospholipid & 2.5 & $0.55 \pm 0.15$\\
+DG40:4 & neutral & 2.2 & $0.85 \pm 0.25$\\
+DGGA38:3 & glycolipid & 2.1 & $0.98 \pm 0.31$\\
 \hline
 \multicolumn{4}{l}{\textit{\textbf{Depleted Lipids}}} \\
 \hline
-LPC16:0 & phospholipid & 6.3 & $-1.36 \pm 0.19$\\
-PC36:4 & phospholipid & 4.0 & $-0.61 \pm 0.12$\\
-PC38:6 & phospholipid & 3.3 & $-0.80 \pm 0.18$\\
-PI34:2 & phospholipid & 2.9 & $-1.03 \pm 0.25$\\
-LPE16:0 & phospholipid & 2.4 & $-0.54 \pm 0.15$\\
-DG32:3 & neutral & 2.2 & $-1.20 \pm 0.35$\\
-PC38:4 & phospholipid & 1.5 & $-0.86 \pm 0.32$\\
+LPC16:0 & phospholipid & 5.5 & $-1.05 \pm 0.16$\\
+PC38:6 & phospholipid & 3.5 & $-0.77 \pm 0.17$\\
+LPE16:0 & phospholipid & 2.5 & $-0.58 \pm 0.16$\\
+DG32:3 & neutral & 2.4 & $-1.26 \pm 0.36$\\
 \hline
 \end{tabular}
 \end{table}
@@ -1438,44 +1433,47 @@ PC38:4 & phospholipid & 1.5 & $-0.86 \pm 0.32$\\
 \hline
 \multicolumn{4}{l}{\textit{\textbf{Accumulated Lipids}}} \\
 \hline
-DGGA36:4 & glycolipid & 5.1 & $2.32 \pm 0.36$\\
-DGGA36:5 & glycolipid & 4.3 & $1.86 \pm 0.33$\\
-DGDG34:1 & glycolipid & 3.6 & $1.50 \pm 0.31$\\
-DGGA36:3 & glycolipid & 2.9 & $1.64 \pm 0.39$\\
-TG50:3 & neutral & 2.6 & $2.44 \pm 0.61$\\
-DGGA36:2 & glycolipid & 2.4 & $1.80 \pm 0.48$\\
-TG52:6 & neutral & 2.2 & $1.87 \pm 0.53$\\
-TG56:6 & neutral & 2.0 & $5.79 \pm 1.76$\\
-TG50:2 & neutral & 2.0 & $1.99 \pm 0.61$\\
-TG52:3 & neutral & 1.9 & $1.94 \pm 0.62$\\
-TG54:5 & neutral & 1.8 & $2.22 \pm 0.72$\\
-DGDG36:2 & glycolipid & 1.8 & $4.00 \pm 1.32$\\
-TG54:4 & neutral & 1.6 & $1.89 \pm 0.67$\\
-TG52:4 & neutral & 1.4 & $1.51 \pm 0.60$\\
+DGGA36:4 & glycolipid & 5.3 & $2.28 \pm 0.35$\\
+DGGA36:5 & glycolipid & 4.6 & $1.88 \pm 0.32$\\
+DGGA36:2 & glycolipid & 3.3 & $1.79 \pm 0.39$\\
+DGGA36:3 & glycolipid & 3.2 & $1.70 \pm 0.38$\\
+TG50:3 & neutral & 2.7 & $2.45 \pm 0.61$\\
+DGGA36:6 & glycolipid & 2.6 & $1.94 \pm 0.50$\\
+TG54:9 & neutral & 2.4 & $1.56 \pm 0.42$\\
+TG52:6 & neutral & 2.4 & $1.93 \pm 0.52$\\
+TG56:6 & neutral & 2.4 & $6.41 \pm 1.76$\\
+TG50:2 & neutral & 2.2 & $2.03 \pm 0.60$\\
+TG52:3 & neutral & 2.0 & $1.95 \pm 0.60$\\
+TG54:5 & neutral & 1.9 & $2.18 \pm 0.70$\\
+TG54:4 & neutral & 1.6 & $1.85 \pm 0.66$\\
+TG52:4 & neutral & 1.4 & $1.51 \pm 0.59$\\
+TG56:3 & neutral & 1.4 & $5.23 \pm 2.05$\\
+DGDG36:2 & glycolipid & 1.4 & $3.58 \pm 1.41$\\
 \hline
 \multicolumn{4}{l}{\textit{\textbf{Depleted Lipids}}} \\
 \hline
-LPE18:2 & phospholipid & 4.5 & $-2.35 \pm 0.41$\\
-LPC18:2 & phospholipid & 4.2 & $-3.26 \pm 0.59$\\
-LPC16:1 & phospholipid & 3.9 & $-3.98 \pm 0.78$\\
-DG40:8 & neutral & 3.6 & $-1.87 \pm 0.38$\\
-PI34:2 & phospholipid & 2.6 & $-3.48 \pm 0.88$\\
-PC32:2 & phospholipid & 2.6 & $-1.74 \pm 0.45$\\
-PC38:6 & phospholipid & 2.5 & $-2.29 \pm 0.60$\\
-LPC18:3 & phospholipid & 2.4 & $-2.28 \pm 0.61$\\
-LPE18:3 & phospholipid & 2.2 & $-1.96 \pm 0.57$\\
-LPC16:0 & phospholipid & 1.5 & $-1.59 \pm 0.59$\\
+LPE18:2 & phospholipid & 4.7 & $-2.45 \pm 0.41$\\
+LPC18:2 & phospholipid & 4.6 & $-2.95 \pm 0.52$\\
+LPC16:1 & phospholipid & 3.9 & $-3.97 \pm 0.78$\\
+PC32:2 & phospholipid & 2.8 & $-1.78 \pm 0.44$\\
+LPC18:3 & phospholipid & 2.6 & $-2.33 \pm 0.60$\\
+PC38:6 & phospholipid & 2.4 & $-2.11 \pm 0.57$\\
+LPE18:3 & phospholipid & 2.4 & $-2.03 \pm 0.56$\\
+PE34:4 & phospholipid & 2.4 & $-1.51 \pm 0.42$\\
+PE34:3 & phospholipid & 2.1 & $-1.52 \pm 0.46$\\
+DG30:0 & neutral & 1.5 & $-3.17 \pm 1.20$\\
+DG40:9 & neutral & 1.5 & $-2.54 \pm 0.97$\\
 \hline
 \multicolumn{4}{l}{\textit{\textbf{Leaf $\times$ Phosphorus Interaction}}} \\
 \hline
 \multicolumn{4}{l}{\textit{\textbf{Positively Interacting Lipids}}} \\
 \hline
-TG54:9 & neutral & 1.9 & $1.18 \pm 0.27$\\
-PE34:1 & phospholipid & 1.5 & $0.84 \pm 0.23$\\
+TG54:9 & neutral & 2.1 & $1.26 \pm 0.28$\\
+TG54:8 & neutral & 1.4 & $1.00 \pm 0.28$\\
 \hline
 \multicolumn{4}{l}{\textit{\textbf{Negatively Interacting Lipid}}} \\
 \hline
-PC34:2 & phospholipid & 1.6 & $-0.52 \pm 0.13$\\
+PC34:2 & phospholipid & 2.1 & $-0.57 \pm 0.13$\\
 \hline
 \end{tabular}
 \end{table}
@@ -1502,7 +1500,7 @@ Data & Responses tested & \textit{FDR} $< 0.05$ & Terms at \textit{FDR} $< 0.05$
 \hline
 Field traits & 16 traits & 1 & Cob diameter: $-2.81 \pm 0.68$ mm in \invfour, $-0.19 \pm 0.70$ mm in CTRL ($-$P vs $+$P) \\
 Stover and grain minerals & 24 (8 minerals; stover, grain, grain/stover ratio) & 0 & Smallest \textit{FDR} 0.052: stover S concentration, $-93.8 \pm 29.2$ ppm \\
-Leaf lipids & 132 lipids & 0 & Smallest \textit{FDR} 0.78 \\
+Leaf lipids & 132 lipids & 0 & Smallest \textit{FDR} 0.76 \\
 Leaf transcripts, \textit{limma} & 24,249 genes & 0 & Smallest \textit{FDR} 0.053: \textit{aldh2} (\textit{Zm00001eb189920}), $-1.31$ ($-1.80$ to $-0.81$); \textit{Zm00001eb194380}, $-1.08$ ($-1.47$ to $-0.68$) \\
 Leaf transcripts, mixed model per gene & 24,249 genes & 0 & -- \\
 \hline
@@ -1543,9 +1541,9 @@ High expression tertile & 54\% & 76\% & 88\% & 96\% & 99\% & 99\% \\
 Measure & CTRL & \invfour & Difference, $p$ \\
 \hline
 Transcript index of the 524 strongly induced genes (s.d. per leaf stage) & $0.44 \pm 0.11$ & $0.33 \pm 0.10$ & $0.49$ \\
-Lipid remodelling index (s.d. per leaf stage) & $0.72 \pm 0.14$ & $0.49 \pm 0.14$ & $0.24$ \\
-Glycolipid to phospholipid ratio ($\log_2$ per leaf stage) & $0.39 \pm 0.17$ & $0.50 \pm 0.17$ & $0.67$ \\
-Triacylglycerol share ($\log_2$ per leaf stage) & $1.69 \pm 0.38$ & $0.19 \pm 0.38$ & $0.0095$ \\
+Lipid remodelling index (s.d. per leaf stage) & $0.74 \pm 0.14$ & $0.39 \pm 0.14$ & $0.081$ \\
+Glycolipid to phospholipid ratio ($\log_2$ per leaf stage) & $0.37 \pm 0.17$ & $0.43 \pm 0.17$ & $0.83$ \\
+Triacylglycerol share ($\log_2$ per leaf stage) & $1.71 \pm 0.38$ & $0.28 \pm 0.39$ & $0.012$ \\
 Genes with a leaf stage $\times$ phosphorus interaction at \textit{FDR} $< 0.05$, genotype fitted alone & 1,206 & 606 & -- \\
 Of these, same sign in the other genotype & 93\% & 95\% & -- \\
 \hline
