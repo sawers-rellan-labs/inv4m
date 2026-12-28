@@ -55,6 +55,7 @@ outlier identification (`is_selected_DEG` column).
 ```{r libraries}
 library(dplyr)
 library(ggplot2)
+source(here::here("scripts/utils/paper_style_shims.R"))  # STYLE: axis numbers in black
 library(ggrepel)
 library(ggpubr)
 library(ggtext)
@@ -216,7 +217,7 @@ gene_volcano_3 <- effects_df %>%
   scale_color_manual(
     name = "",
     values = c("#00AFBB", "grey", "#bb0c00"),
-    labels = c("Downregulated", "Bellow threshold", "Upregulated")
+    labels = c("Downregulated", "Below threshold", "Upregulated")  # RERUN: spelling
   ) +
   facet_wrap(. ~ predictor, scales = "free_x" ) +
   guides(color = guide_legend(
@@ -242,6 +243,10 @@ gene_volcano_3 <- effects_df %>%
 
 # Load lipid volcano
 lipid_volcano_3_file <- file.path(paths$intermediate, "lipid_volcano_3.rds")
+# RERUN: the lipid notebook writes this panel as lipid_volcano_3_TIC.rds
+if (!file.exists(lipid_volcano_3_file)) {
+  lipid_volcano_3_file <- file.path(paths$intermediate, "lipid_volcano_3_TIC.rds")
+}
 if (file.exists(lipid_volcano_3_file)) {
   lipid_volcano_3 <- readRDS(lipid_volcano_3_file)
   cat("Loaded lipid volcano plot\n")
@@ -347,6 +352,8 @@ volcano_2panel <- effects_2panel %>%
   ylab(expression(-log[10](italic(FDR)))) +
   xlab(expression(log[2]("Fold Change"))) +
   #scale_x_continuous(expand = expansion(mult = c(0.3, 0.3)),labels = scaleFUN) +
+  # RERUN: a little more room on the right, where two gene labels collided
+  scale_x_continuous(expand = expansion(mult = c(0.05, 0.12))) +
   scale_y_continuous(expand = expansion(mult = c(0., 0.2)),labels = scaleFUN) +
   geom_point(alpha = 0.3, size=0.3) +
   geom_text_repel(
@@ -354,9 +361,10 @@ volcano_2panel <- effects_2panel %>%
     aes(label = locus_label),
     color = "black",
     segment.color="grey",
+    seed = 1,  # RERUN: same label layout on every run
     force = 1,
     fontface="bold.italic",
-    size=5.5,
+    size=7.6,  # STYLE: 6.3 pt in print on the 25 in canvas
     fontface = "italic",
     min.segment.length = 0,
     max.overlaps = 50
@@ -364,7 +372,7 @@ volcano_2panel <- effects_2panel %>%
   scale_color_manual(
     name = "",
     values = c("#00AFBB", "grey", "#bb0c00"),
-    labels = c("Downregulated", "Bellow threshold", "Upregulated")
+    labels = c("Downregulated", "Below threshold", "Upregulated")  # RERUN: spelling
   ) +
   facet_wrap(. ~ predictor, scales = "free_x") +
   guides(color = guide_legend(
@@ -374,16 +382,17 @@ volcano_2panel <- effects_2panel %>%
   theme_classic2(base_size = 30) +
   theme(
     # plot.title = element_blank(),
-    strip.text = element_markdown(size=35),
+    strip.text = element_markdown(size = 31, face = "bold"),  # STYLE: 9 pt bold in print
     strip.background = element_blank(),
-    axis.title.y = element_text(size=25,margin = margin(r = -10)),
+    axis.title.y = element_text(size=29,margin = margin(r = 0)),  # RERUN: was r = -10; the axis numbers now have two digits. STYLE: 8.5 pt
     # axis.title.x = element_blank(),
     #plot.margin = margin(5.5, 5.5, 30, 5.5, "pt"),
-    legend.position = c(0.15, 0.99),
+    legend.position = "top",  # RERUN: was c(0.15, 0.99); gene labels now reach that corner
+    legend.margin = margin(0, 0, 0, 0),
     legend.background = element_rect(fill = "transparent"),
     legend.spacing = unit(0, "line"),
     legend.box.spacing = unit(0, "line"),
-    legend.text = element_text(size = 20)
+    legend.text = element_text(size = 24)  # STYLE: 7 pt in print
   )
 ```
 
@@ -446,8 +455,8 @@ if (exists("p_transcript_MDS") && exists("volcano_2panel")) {
   ggsave(
     filename = file.path(paths$figures, "top_panel.png"),
     plot = top_panel,
-    height = 6,
-    width = 18,
+    height = 8.33,  # STYLE: canvas 25 x 8.33 in (was 18 x 6): ticks print at 7 pt
+    width = 25,
     units = "in",
     dpi = 150
   )
@@ -471,8 +480,8 @@ if (exists("p_lipid_MDS") && exists("lipid_volcano_2")) {
   ggsave(
     filename = file.path(paths$figures, "bottom_panel.png"),
     plot = bottom_panel,
-    height = 6,
-    width = 18,
+    height = 8.33,  # STYLE: canvas 25 x 8.33 in (was 18 x 6)
+    width = 25,
     units = "in",
     dpi = 150
   )
@@ -551,10 +560,10 @@ volcano_1panel <- effects_1panel %>%
   scale_color_manual(
     name = "",
     values = c("#00AFBB", "grey", "#bb0c00"),
-    labels = c("Negative", "Bellow threshold", "Positive")
+    labels = c("Negative", "Below threshold", "Positive")  # RERUN: spelling
   ) +
   guides(color = guide_legend(override.aes = list(size = 5))) +
-  theme_classic2(base_size = 22) +
+  theme_classic2(base_size = 26.4) +  # STYLE: 8.5 pt in print (7 in canvas printed 2.25 in wide)
   theme(
     plot.title = element_blank(),
     legend.position = "top",
@@ -562,7 +571,7 @@ volcano_1panel <- effects_1panel %>%
     legend.background = element_rect(fill = "transparent"),
     legend.spacing = unit(0, "line"),
     legend.box.spacing = unit(0, "line"),
-    legend.text = element_text(size = 20),
+    legend.text = element_text(size = 21.8),  # STYLE: 7 pt in print
     legend.direction = "horizontal"
   )
 

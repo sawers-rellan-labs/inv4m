@@ -33,6 +33,15 @@ paths <- setup_project_paths("phosphorus_paper")
 
 # Overview
 
+> **Reanalysis version (2026-12-09).** Changes against the submitted notebook, all marked `REANALYSIS` in the code:
+> (1) library L05 (leaf 1 of plant 3059) is removed, because 76% of its reads at 2,333 diagnostic sites of the
+> introgression carry the Inv4m allele (a mixed sample; the other 42 libraries are at 0.1 to 0.2% or 99.8 to 99.9%);
+> (2) TMM normalization is applied with `calcNormFactors()` (the call was missing);
+> (3) the blocking factor is the plant (`RNA_Plant`) and not plot column within treatment;
+> (4) treatment and genotype are coded -0.5 / +0.5, so that every main effect is averaged over the other factor
+> (the interaction coefficients do not change); (5) `eBayes(robust = TRUE)`; (6) confidence intervals use `df.total`.
+> Output file names are unchanged, so the downstream notebooks run without edits.
+
 This analysis performs differential gene expression analysis on RNA-seq data from maize leaf samples across multiple experimental factors:
 
 - **Leaf tissue position**: Continuous gradient from apical to basal (leaf 1–4)
@@ -128,8 +137,10 @@ library(dplyr)
 library(tidyr)
 library(stringr)
 library(ggplot2)
+source(here::here("scripts/utils/paper_style_shims.R"))  # STYLE: axis numbers in black
 library(ggpubr)
-library(ggfx)
+if (requireNamespace("ggfx", quietly = TRUE)) library(ggfx)
+source(here::here("scripts/utils/rerun_shims.R"))  # RERUN: stand-ins for packages that are not installed
 library(ggtext)
 library(robustbase)
 ```
@@ -279,8 +290,12 @@ Samples with library size < 20 million reads are considered low quality.
 # Flag low count libraries
 y_filtered$samples$lowCount <- y_filtered$samples$lib.size < 2e7
 
-# Remove low quality samples
-y_filtered_bySample <- y_filtered[, !y_filtered$samples$lowCount]
+# REANALYSIS: flag the mixed library L05 (leaf 1 of plant 3059)
+y_filtered$samples$mixedSample <- grepl("(^|_)L05(_|$)", y_filtered$samples$library)
+stopifnot(sum(y_filtered$samples$mixedSample) == 1)
+
+# Remove low quality samples and the mixed library
+y_filtered_bySample <- y_filtered[, !y_filtered$samples$lowCount & !y_filtered$samples$mixedSample]
 
 {
   cat("\nLow quality libraries:\n")
@@ -455,7 +470,7 @@ transcript_MDS_12 <- d %>%
   ) +
   theme_classic2(base_size = 30) +
   theme(
-    plot.title = element_text(hjust = 0.5),
+    plot.title = element_text(hjust = 0.5, face = "bold", size = rel(1.03)),  # STYLE: 9 pt bold in print
     axis.text.x = element_blank(),
     axis.ticks.x = element_blank(),
     axis.text.y = element_blank(),
@@ -542,14 +557,30 @@ Apply TMM (Trimmed Mean of M-values) normalization to account for sequencing dep
 #   - and collinearity between leaf age and Treatment is minimized.
 d$leaf_tissue_c <- scale(d$leaf_tissue, center = TRUE, scale = FALSE)
 
-# Define block: column nested within treatment
-block <- interaction(d$Treatment, d$Plot_Column)
+# REANALYSIS: the block is the plant. The four leaves of a plant are correlated, and
+# treatment, genotype and Plot_Row are constant within a plant.
+block <- factor(d$RNA_Plant)
 
-# Design matrix: spatial covariates + biological factors + interactions
-design <- model.matrix(
-  ~ Plot_Row + leaf_tissue_c * Treatment + Genotype * Treatment + Genotype * leaf_tissue_c,
-  d
+# REANALYSIS: design matrix with effect coding (-0.5 / +0.5) for treatment and genotype.
+# Main effects are then averaged over the other factor; interaction coefficients are the
+# same as with reference coding. Column names are kept as in the submitted notebook.
+lc <- as.numeric(d$leaf_tissue_c)
+p <- ifelse(d$Treatment == "-P", 0.5, -0.5)
+g <- ifelse(d$Genotype == "Inv4m", 0.5, -0.5)
+design <- cbind(
+  "(Intercept)" = 1,
+  "Plot_Row" = d$Plot_Row,
+  "leaf_tissue_c" = lc,
+  "Treatment-P" = p,
+  "GenotypeInv4m" = g,
+  "leaf_tissue_c:Treatment-P" = lc * p,
+  "Treatment-P:GenotypeInv4m" = p * g,
+  "leaf_tissue_c:GenotypeInv4m" = lc * g
 )
+rownames(design) <- colnames(y_filtered_bySample)
+
+# REANALYSIS: TMM normalization factors (this call was missing)
+y_filtered_bySample <- calcNormFactors(y_filtered_bySample, method = "TMM")
 
 # Voom transformation with precision weights
 voomR <- voom(y_filtered_bySample, design = design, plot = FALSE)
@@ -580,8 +611,13 @@ corfit <- duplicateCorrelation(voomR, design, block = block)
 # Fit linear model accounting for block correlation
 fit <- lmFit(voomR, design, block = block, correlation = corfit$consensus.correlation)
 
-# Apply empirical Bayes moderation
-ebfit <- eBayes(fit)
+# REANALYSIS: robust empirical Bayes moderation
+ebfit <- eBayes(fit, robust = TRUE)
+{
+  cat("Libraries:", ncol(voomR), " plants:", nlevels(block),
+      " within-plant correlation:", round(corfit$consensus.correlation, 3), "\n")
+  print(with(d, table(Treatment, Genotype)))
+}
 
 {
   cat("Model fitted:", nrow(fit$coefficients), "genes ×",
@@ -674,7 +710,8 @@ extract_predictor_effects <- function(ebfit, predictor_map) {
     tt <- topTable(ebfit, coef = idx, sort.by = "none", n = Inf)
 
     # Calculate 95% confidence intervals
-    crit_value <- qt(0.975, ebfit$df.residual + ebfit$df.prior)
+    # REANALYSIS: df.total (df.prior is gene-specific with robust = TRUE)
+    crit_value <- qt(0.975, ebfit$df.total)
     std_errors <- ebfit$stdev.unscaled[, idx] * sqrt(ebfit$s2.post)
 
     tt$std_err <- std_errors
@@ -1573,7 +1610,7 @@ interaction_for_profiles <- interaction_highconf %>%
   mutate(locus_label = paste0(
     locus_label, " ", gene, "\n",
     str_wrap(coalesce(locus_name, desc_merged),
-      width = 30,
+      width = 22,  # STYLE: was 30; the titles are set larger
       whitespace_only = FALSE
     )
   )) %>%
@@ -1640,7 +1677,8 @@ p_gene <- expr_plot %>%
   theme_classic(base_size = base_size) +
   theme(
     strip.background = element_blank(),
-    strip.text = element_text(size = 16, face = "bold", hjust = 0),
+    strip.text = element_text(size = 19, face = "bold", hjust = 0, margin = margin(6, 0, 6, -40)),  # STYLE: 5.6 pt in print (was 4.7); starts above the axis numbers
+    strip.clip = "off",
     plot.margin = margin(-53, 5.5, 5.5, 5.5, "pt"),
     legend.background = element_rect(fill = "transparent"),
     legend.box.background = element_rect(fill = "transparent", color = NA),

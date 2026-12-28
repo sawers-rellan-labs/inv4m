@@ -43,7 +43,8 @@ KEGG pathway enrichment on differentially expressed genes across Leaf developmen
 ```{r libraries}
 library(dplyr)
 library(ggplot2)
-library(clusterProfiler)
+if (requireNamespace("clusterProfiler", quietly = TRUE)) library(clusterProfiler)
+source(here::here("scripts/utils/rerun_shims.R"))  # RERUN: stand-ins for packages that are not installed
 library(tidyr)
 library(forcats)
 ```
@@ -270,17 +271,18 @@ annotation_plot <- to_plot %>%
     hjust = 0,
     vjust = 0.5,
     fontface = "italic",
-    size = 7,
+    size = 5.9,  # STYLE: 6.5 pt in print
     mapping = aes(x = Cluster, y = Description, label = locus_label),
     inherit.aes = FALSE
   ) +
   scale_size(range = c(2, 8)) +
   ylab(NULL) +
   xlab(NULL) +
-  DOSE::theme_dose(font.size = 20) +
+  theme_dose(font.size = 18.1) +  # STYLE: 7 pt in print
   theme(
-    plot.title = element_text( size = 25),
-    axis.text.x = element_text(face = "bold", size =20)
+    plot.title = element_text(size = 23.3, face = "bold", hjust = 0.5),  # STYLE: 9 pt bold
+    legend.title = element_text(size = 20), legend.text = element_text(size = 18.1),  # STYLE: were 4.3 and 3.4 pt
+    axis.text.x = element_text(size = 18.1)
   )
 
 
@@ -333,6 +335,9 @@ ggsave(
   width = 12,
   dpi = 150
 )
+# RERUN: PNG twin drawn by R, for viewing and for the composite figures
+ggsave(file.path(paths$figures, "HC_DEG_KEGG_annotation.png"), plot = annotation_plot,
+       width = 12, height = 7, units = "in", dpi = 300, bg = "white")
 ```
 
 # Session Info
